@@ -1,6 +1,6 @@
 name: Publish isolated SwiftHaul staging preview
 # Driver onboarding uploads, searchable Admin driver directory, profile-linked document review and manual verification.
-# Rebuild staging preview from the latest integrated source, including append-only Admin customer activity history and voucher-only Rewards verification.
+# Rebuild staging preview from the latest integrated source, including audited voucher approval/rejection and customer activity history.
 
 on:
   push:
@@ -78,8 +78,12 @@ jobs:
           test -f source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           test -f source/supabase/migrations/20261128203643_customer_admin_activity_restrict_mutations.sql
           grep -Fq 'append-only' source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
-          grep -Fq 'voucher_claim' source/apps/company/public/dash-rewards-admin.js
-          grep -Fq 'voucher_claim' source/apps/company/public/dash-rewards-admin.js
+          grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'Approve voucher & deduct points' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'Reject claim — keep points' source/dist/company/dash-rewards-admin.js
+          test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
+          grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           node --check source/dist/company/driver-admin.js
           grep -Fq 'driver-profile-directory-20261128' source/dist/company/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html
@@ -89,7 +93,7 @@ jobs:
           test -f source/dist/company/dash-rewards-admin.js
           grep -Fq 'customer-dash-rewards' source/dist/customer/driver-dash.js
           grep -Fq 'terms_version' source/dist/customer/driver-dash.js
-          grep -Fq 'list_admin_notifications' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
           grep -Fq 'list_cashouts' source/dist/company/dash-rewards-admin.js
           grep -Fq 'review_round' source/dist/company/dash-rewards-admin.js
           grep -Fq 'dash-rewards' source/dist/company/section-pages.js

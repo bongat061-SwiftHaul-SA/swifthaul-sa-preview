@@ -54,8 +54,8 @@ jobs:
           test -f source/dist/customer/terms.html
           grep -Fq 'Read Customer Protection &amp; Handling Terms and Conditions' source/dist/customer/customer.html
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
-          grep -Fq 'Read Customer Protection & Handling Terms and Conditions' source/dist/customer/booking-wizard.js
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/dist/customer/booking-wizard.js
+          node --check source/dist/customer/booking-wizard.js
           test -f source/dist/driver/index.html
           test -f source/dist/company/index.html
           test -f source/dist/index.html

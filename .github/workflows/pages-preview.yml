@@ -89,9 +89,9 @@ jobs:
           grep -Fq 'Voucher request submitted' source/dist/customer/driver-dash.js
           grep -Fq 'Sound: Off' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul-driver-dash-sound' source/dist/customer/driver-dash.js
-          grep -Fq 'playSound(\x27pickup\x27)' source/dist/customer/driver-dash.js
-          grep -Fq 'playSound(\x27obstacle\x27)' source/dist/customer/driver-dash.js
-          grep -Fq 'playSound(\x27over\x27)' source/dist/customer/driver-dash.js
+          grep -Fq "playSound('pickup')" source/dist/customer/driver-dash.js
+          grep -Fq "playSound('obstacle')" source/dist/customer/driver-dash.js
+          grep -Fq "playSound('over')" source/dist/customer/driver-dash.js
           test -f source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
           grep -Fq 'extensions.gen_random_bytes' source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
           grep -Fq 'Claim rejected · points retained' source/dist/customer/driver-dash.js

@@ -60,6 +60,8 @@ jobs:
           grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/driver-dash.js
           grep -Fq 'booking_approved' source/dist/customer/customer.js
+          grep -Fq 'swifthaul:customer-message' source/dist/customer/customer.js
+          grep -Fq 'order-chat' source/dist/customer/customer.js
           node --check source/apps/company/public/dash-rewards-admin.js
           node --check source/dist/company/driver-admin.js
           grep -Fq 'driver-profile-directory-20261128' source/dist/company/index.html

@@ -1,6 +1,6 @@
 name: Publish isolated SwiftHaul staging preview
 # Driver onboarding uploads, searchable Admin driver directory, profile-linked document review and manual verification.
-# Rebuild staging preview from the latest integrated source, including Dash Rewards terms confirmation and final in-game notification pause/resume checks.
+# Rebuild staging preview from the latest integrated source, including append-only Admin customer activity history and voucher-only Rewards verification.
 
 on:
   push:
@@ -71,6 +71,12 @@ jobs:
           grep -Fq 'customer-directory-admin.css' source/dist/company/index.html
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
+          node --check source/apps/company/public/dash-rewards-admin.js
+          grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
+          grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js
+          grep -Fq 'customer_admin_activity' source/supabase/functions/customer-activity-admin/index.ts
+          grep -Fq 'voucher_claim' source/apps/company/public/dash-rewards-admin.js
+          grep -Fq 'notifications.closest(\'section\').hidden=true' source/apps/company/public/dash-rewards-admin.js
           node --check source/dist/company/driver-admin.js
           grep -Fq 'driver-profile-directory-20261128' source/dist/company/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html

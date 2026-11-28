@@ -63,6 +63,11 @@ jobs:
           grep -Fq 'swifthaul:customer-message' source/dist/customer/customer.js
           grep -Fq 'order-chat' source/dist/customer/customer.js
           node --check source/apps/company/public/dash-rewards-admin.js
+          node --check source/apps/company/public/customer-directory-admin.js
+          grep -Fq 'customer-directory-admin.js' source/dist/company/index.html
+          grep -Fq 'customer-directory-admin.css' source/dist/company/index.html
+          grep -Fq 'data-page="customers"' source/dist/company/index.html
+          grep -Fq 'customer-directory-admin' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/dist/company/driver-admin.js
           grep -Fq 'driver-profile-directory-20261128' source/dist/company/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html

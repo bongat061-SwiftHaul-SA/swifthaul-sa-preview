@@ -50,6 +50,7 @@ jobs:
 
       - name: Verify platform entry points and Dash Rewards integration
         run: |
+          set -x
           test -f source/dist/customer/customer.html
           test -f source/dist/driver/index.html
           test -f source/dist/company/index.html

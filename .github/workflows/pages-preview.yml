@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Driver onboarding upload alignment, four mandatory document categories, batch upload coordination and customer-limited staging test driver safeguards.
+# Driver onboarding upload alignment, four mandatory document categories, batch upload coordination and customer-limited staging test driver safeguards and activation lockout.
 # Rebuild staging preview from the latest integrated source, including audited voucher approval/rejection, customer activity history, and Company Admin UI polish.
 
 on:

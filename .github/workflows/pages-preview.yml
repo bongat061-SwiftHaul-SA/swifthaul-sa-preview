@@ -101,7 +101,7 @@ jobs:
           test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           node --check source/dist/company/driver-admin.js
-          grep -Fq 'driver-rejection-reason-20261128' source/dist/company/index.html
+          grep -Fq 'driver-approval-checklist-20261129' source/dist/company/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html
           grep -Fq 'Unclassified uploads' source/dist/company/driver-admin.js
           grep -Fq 'Confirm background clearance' source/dist/company/driver-admin.js

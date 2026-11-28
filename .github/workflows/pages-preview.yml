@@ -81,10 +81,17 @@ jobs:
           grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Redeem voucher' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Reject' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'Cash-out requests (separate from vouchers)' source/apps/company/public/dash-rewards-admin.js
+          grep -Fq 'Game round verification (separate workflow)' source/apps/company/public/index.html
+          grep -Fq 'claim_not_pending' source/supabase/functions/customer-dash-rewards/index.ts
+          grep -Fq 'active_administrator_required' source/supabase/functions/customer-dash-rewards/index.ts
           if grep -Fq 'milestone_points' source/dist/company/dash-rewards-admin.js; then echo 'Voucher queue must not display points'; exit 1; fi
           grep -Fq 'Voucher request submitted' source/dist/customer/driver-dash.js
           grep -Fq 'Sound: Off' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul-driver-dash-sound' source/dist/customer/driver-dash.js
+          grep -Fq 'playSound(\x27pickup\x27)' source/dist/customer/driver-dash.js
+          grep -Fq 'playSound(\x27obstacle\x27)' source/dist/customer/driver-dash.js
+          grep -Fq 'playSound(\x27over\x27)' source/dist/customer/driver-dash.js
           test -f source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
           grep -Fq 'extensions.gen_random_bytes' source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
           grep -Fq 'Claim rejected · points retained' source/dist/customer/driver-dash.js

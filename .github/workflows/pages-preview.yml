@@ -12,7 +12,7 @@ on:
       source_ref:
         description: "SwiftHaul source branch to publish to this isolated preview"
         required: true
-        default: staging/driver-upload-preview-integration
+        default: feature/sa-sms-whatsapp-notifications-staging
         type: string
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: bongat061-SwiftHaul-SA/swifthaul-sa
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || 'staging/driver-upload-preview-integration' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_ref || 'feature/sa-sms-whatsapp-notifications-staging' }}
           path: source
 
       - name: Build the three independent platform bundles
@@ -70,6 +70,9 @@ jobs:
           grep -Fq 'customer-directory-admin.css' source/dist/company/index.html
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
+          node --check source/apps/company/public/driver-admin.js
+          grep -Fq 'rejection_reason:rejectionReason' source/dist/company/driver-admin.js
+          grep -Fq 'Rejection reason:' source/dist/company/driver-admin.js
           node --check source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js

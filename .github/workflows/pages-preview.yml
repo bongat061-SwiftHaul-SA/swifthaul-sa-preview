@@ -55,7 +55,6 @@ jobs:
           test -f source/dist/company/index.html
           test -f source/dist/index.html
           test -f source/dist/.nojekyll
-          node --check source/public/driver-dash.js
           node --check source/public/customer.js
           node --check source/public/driver-dash.js
           grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
@@ -63,7 +62,6 @@ jobs:
           grep -Fq 'booking_approved' source/dist/customer/customer.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/customer.js
           grep -Fq 'order-chat' source/dist/customer/customer.js
-          node --check source/apps/company/public/dash-rewards-admin.js
           node --check source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customerChatSeenByWaybill' source/dist/customer/customer.js
           grep -Fq 'Delivery history · latest 100 of ' source/dist/company/customer-directory-admin.js
@@ -78,13 +76,13 @@ jobs:
           grep -Fq 'customer_admin_activity' source/supabase/functions/customer-activity-admin/index.ts
           test -f source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           test -f source/supabase/migrations/20261128203643_customer_admin_activity_restrict_mutations.sql
-          test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
-          grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           grep -Fq 'append-only' source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
           grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Approve voucher & deduct points' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Reject claim — keep points' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'Voucher request submitted' source/dist/customer/driver-dash.js
+          grep -Fq 'Claim rejected · points retained' source/dist/customer/driver-dash.js
           test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           node --check source/dist/company/driver-admin.js

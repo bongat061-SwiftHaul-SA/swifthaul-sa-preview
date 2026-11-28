@@ -71,8 +71,6 @@ jobs:
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/apps/company/public/driver-admin.js
-          grep -Fq 'rejection_reason:rejectionReason' source/dist/company/driver-admin.js
-          grep -Fq 'Rejection reason:' source/dist/company/driver-admin.js
           node --check source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js

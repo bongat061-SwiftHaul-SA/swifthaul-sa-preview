@@ -80,6 +80,7 @@ jobs:
           grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
           grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Redeem voucher' source/dist/company/dash-rewards-admin.js
+          grep -Fq 'No vouchers are waiting for redemption.' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Reject' source/dist/company/dash-rewards-admin.js
           grep -Fq 'Cash-out requests (separate from vouchers)' source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'Game round verification (separate workflow)' source/apps/company/public/index.html

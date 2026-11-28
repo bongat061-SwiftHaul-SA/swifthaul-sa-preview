@@ -75,6 +75,9 @@ jobs:
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js
           grep -Fq 'customer_admin_activity' source/supabase/functions/customer-activity-admin/index.ts
+          test -f source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
+          test -f source/supabase/migrations/20261128203643_customer_admin_activity_restrict_mutations.sql
+          grep -Fq 'append-only' source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           grep -Fq 'voucher_claim' source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'notifications.closest(\'section\').hidden=true' source/apps/company/public/dash-rewards-admin.js
           node --check source/dist/company/driver-admin.js

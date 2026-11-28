@@ -104,6 +104,9 @@ jobs:
           grep -Fq 'driver-rejection-reason-20261128' source/dist/company/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html
           grep -Fq 'Unclassified uploads' source/dist/company/driver-admin.js
+          grep -Fq 'Confirm background clearance' source/dist/company/driver-admin.js
+          grep -Fq 'Final approval checklist' source/dist/company/driver-admin.js
+          grep -Fq 'driverApprovalChecklist' source/dist/company/driver-admin.js
           grep -Fq '25 per page' source/dist/company/driver-admin.js
           test -f source/dist/customer/driver-dash.js
           test -f source/dist/company/dash-rewards-admin.js

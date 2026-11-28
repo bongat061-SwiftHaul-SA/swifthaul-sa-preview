@@ -60,6 +60,8 @@ jobs:
           grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/driver-dash.js
           grep -Fq 'booking_approved' source/dist/customer/customer.js
+          grep -Fq 'voucher_invalid_already_used_or_not_redeemed' source/public/customer.js
+          grep -Fq 'This Dash Rewards voucher has already been used or is no longer available.' source/public/customer.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/customer.js
           grep -Fq 'order-chat' source/dist/customer/customer.js
           node --check source/apps/company/public/customer-directory-admin.js

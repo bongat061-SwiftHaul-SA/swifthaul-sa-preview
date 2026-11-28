@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Driver onboarding uploads, searchable Admin driver directory, profile-linked document review and manual verification.
+# Driver onboarding upload alignment, four mandatory document categories and staging-only test driver safeguards.
 # Rebuild staging preview from the latest integrated source, including audited voucher approval/rejection, customer activity history, and Company Admin UI polish.
 
 on:
@@ -76,6 +76,13 @@ jobs:
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/apps/company/public/driver-admin.js
+          node --check source/apps/driver/public/driver-application.js
+          grep -Fq 'Driver’s licence' source/dist/driver/driver-application.js
+          grep -Fq 'Vehicle licence disc' source/dist/driver/driver-application.js
+          grep -Fq 'upload_batch_ids' source/supabase/functions/driver-onboarding/index.ts
+          grep -Fq 'drivers_licence' source/supabase/functions/driver-admin/index.ts
+          grep -Fq 'vehicle_document' source/supabase/functions/driver-admin/index.ts
+          test -f source/supabase/migrations/20261129120000_driver_four_mandatory_documents_policy.sql
           node --check source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js
@@ -106,11 +113,12 @@ jobs:
           test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
           node --check source/dist/company/driver-admin.js
-          grep -Fq 'driver-approval-checklist-20261129' source/dist/company/index.html
+          grep -Fq 'driver-four-documents-20261129' source/dist/company/index.html
+          grep -Fq 'driver-four-documents-20261129' source/dist/driver/index.html
           grep -Fq 'admin-driver-directory-20261128' source/dist/company/index.html
           grep -Fq 'Unclassified uploads' source/dist/company/driver-admin.js
           grep -Fq 'Confirm background clearance' source/dist/company/driver-admin.js
-          grep -Fq 'Final approval checklist' source/dist/company/driver-admin.js
+          grep -Fq 'Final approval checklist · 4 mandatory document categories' source/dist/company/driver-admin.js
           grep -Fq 'driverApprovalChecklist' source/dist/company/driver-admin.js
           grep -Fq '25 per page' source/dist/company/driver-admin.js
           test -f source/dist/customer/driver-dash.js

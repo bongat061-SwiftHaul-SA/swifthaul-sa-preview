@@ -64,6 +64,9 @@ jobs:
           grep -Fq 'order-chat' source/dist/customer/customer.js
           node --check source/apps/company/public/dash-rewards-admin.js
           node --check source/apps/company/public/customer-directory-admin.js
+          grep -Fq 'customerChatSeenByWaybill' source/dist/customer/customer.js
+          grep -Fq 'Delivery history · latest 100 of ' source/dist/company/customer-directory-admin.js
+          grep -Fq 'customer-directory-filter-status' source/dist/company/customer-directory-admin.js
           grep -Fq 'customer-directory-admin.js' source/dist/company/index.html
           grep -Fq 'customer-directory-admin.css' source/dist/company/index.html
           grep -Fq 'data-page="customers"' source/dist/company/index.html

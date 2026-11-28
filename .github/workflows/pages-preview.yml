@@ -86,6 +86,14 @@ jobs:
           grep -Fq 'drivers_licence' source/supabase/functions/driver-admin/index.ts
           grep -Fq 'vehicle_document' source/supabase/functions/driver-admin/index.ts
           test -f source/supabase/migrations/20261129120000_driver_four_mandatory_documents_policy.sql
+          node --check source/apps/company/public/legal-acceptance-admin.js
+          grep -Fq 'Legal &amp; Consent Register' source/dist/company/index.html
+          grep -Fq 'admin-legal-register' source/apps/company/public/legal-acceptance-admin.js
+          grep -Fq 'driver_terms_acceptance_required' source/supabase/functions/driver-onboarding/index.ts
+          grep -Fq 'legal_acceptance_register' source/supabase/functions/driver-onboarding/index.ts
+          grep -Fq 'terms_accepted' source/dist/driver/driver-application.js
+          test -f source/supabase/functions/admin-legal-register/index.ts
+          test -f source/supabase/migrations/20261129180000_create_legal_acceptance_register.sql
           node --check source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
           grep -Fq 'customer-activity-form' source/dist/company/customer-directory-admin.js

@@ -83,7 +83,8 @@ jobs:
           grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
           grep -Fq "redeem.textContent='Redeem'" source/dist/company/dash-rewards-admin.js
           grep -Fq 'No vouchers are waiting to be redeemed.' source/dist/company/dash-rewards-admin.js
-          grep -Fq 'Reject' source/dist/company/dash-rewards-admin.js
+          ! grep -Fq "reject.textContent='Reject'" source/dist/company/dash-rewards-admin.js
+          grep -Fq "response.data?.ok!==true||result?.status!=='approved'||!result?.voucher_code" source/dist/company/dash-rewards-admin.js
           grep -Fq 'Cash-out requests (separate from vouchers)' source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'Game round verification (separate workflow)' source/apps/company/public/index.html
           grep -Fq 'claim_not_pending' source/supabase/functions/customer-dash-rewards/index.ts

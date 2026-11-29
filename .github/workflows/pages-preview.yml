@@ -1,6 +1,6 @@
 name: Publish isolated SwiftHaul staging preview
 # Driver onboarding upload alignment, mandatory document checklist, and Duma/Linda staging-only assignment and acceptance restricted to the two allowlisted staging customers.
-# Rebuild staging preview with separate Driver Terms v2 and versioned Legal & Consent acceptance.
+# Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 
 on:
   push:

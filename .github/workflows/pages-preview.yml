@@ -512,3 +512,5 @@ jobs:
 # Rebuild staging preview with booking route visible before fresh driver GPS is available.
 
 # Rebuild isolated preview with updated Customer and Driver notification branding.
+
+# Rebuild staging preview with SwiftHaul branded startup screen and unified Customer, Driver and Company Admin icons (source branch staging/driver-upload-preview-integration).

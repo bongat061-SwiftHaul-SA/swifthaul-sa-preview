@@ -64,7 +64,7 @@ jobs:
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/public/booking-wizard.js
           grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v2' source/dist/customer/customer.html
-          grep -Fq 'customer-bookings.css?v=customer-accepted-driver-card-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-bookings.css?v=customer-order-compact-mobile-20261129-v1' source/dist/customer/customer.html
           test -f source/dist/customer/customer-bookings.css
           grep -Fq '#ordersContainer>.order' source/dist/customer/customer-bookings.css
           node --check source/public/booking-wizard.js
@@ -115,14 +115,21 @@ jobs:
           grep -Fq 'company-driver-dot' source/dist/company/operations.js
           node --check source/public/customer.js
           node --input-type=module --check < source/public/live-location-view.js
-          grep -Fq 'customer-accepted-driver-card-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-order-compact-mobile-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'pickupLat' source/dist/customer/customer.js
           grep -Fq 'driver_details' source/supabase/functions/customer-portal/index.ts
           grep -Fq 'driver-profile-photos' source/supabase/functions/customer-portal/index.ts
           grep -Fq 'vehicle_registration' source/supabase/functions/customer-portal/index.ts
           grep -Fq 'customer-assigned-driver' source/dist/customer/customer.js
           grep -Fq 'customer-driver-plate' source/dist/customer/customer-bookings.css
-          grep -Fq 'customer-accepted-driver-card-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-order-details' source/dist/customer/customer.js
+          grep -Fq 'Pickup & drop-off' source/dist/customer/customer.js
+          grep -Fq 'Fare & parcel details' source/dist/customer/customer.js
+          grep -Fq 'Payment information' source/dist/customer/customer.js
+          grep -Fq 'More actions' source/dist/customer/customer.js
+          grep -Fq 'customer-order-details>summary' source/dist/customer/customer-bookings.css
+          grep -Fq 'customer-order-actions-details' source/dist/customer/customer.js
+          grep -Fq 'customer-order-compact-mobile-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'accepted","picked_up","in_transit","delivered' source/supabase/functions/customer-portal/index.ts
           node --check source/public/customer.js
           grep -Fq 'Google Maps tracking appears while the driver has enabled location sharing.' source/dist/customer/live-location-view.js

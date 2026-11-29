@@ -8,6 +8,7 @@ name: Publish isolated SwiftHaul staging preview
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 # Customer live tracking gracefully reports GPS updates when map tiles or MapLibre are unavailable.
 # Booking push alerts: fix service-worker auth, notify assigned drivers and customer journey milestones.
+# Customer and Driver mobile viewport fit, safe areas and complete Help navigation.
 
 on:
   push:
@@ -340,6 +341,22 @@ jobs:
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
 
+
+      - name: Verify mobile full-screen layout and navigation
+        run: |
+          test -f source/dist/customer/mobile-workspace-fit.css
+          test -f source/dist/public/mobile-workspace-fit.css
+          grep -Fq 'viewport-fit=cover' source/dist/customer/customer.html
+          grep -Fq 'viewport-fit=cover' source/dist/driver/index.html
+          grep -Fq 'mobile-workspace-fit.css?v=mobile-fullscreen-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'mobile-workspace-fit.css?v=mobile-fullscreen-20261129-v1' source/dist/driver/index.html
+          node --check source/public/customer-pages.js
+          node --check source/public/workspace-courier-nav.js
+          grep -Fq 'Help &amp; support' source/dist/customer/customer-pages.js
+          grep -Fq 'Help & support' source/dist/public/workspace-courier-nav.js
+          grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
+          grep -Fq 'courier-bottom-nav' source/dist/public/workspace-courier-nav.js
+          echo "CHECKPOINT: mobile viewport fit and complete Customer/Driver navigation"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

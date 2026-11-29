@@ -132,8 +132,8 @@ jobs:
           grep -Fq 'drop policy if exists "public active tracking location read"' source/supabase/migrations/20261129234000_restrict_legacy_public_tracking_locations.sql
           grep -Fq 'revoke select on table public.public_tracking_locations from anon, authenticated, public' source/supabase/migrations/20261129234000_restrict_legacy_public_tracking_locations.sql
           test -f source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
-          grep -Fq 'revoke all privileges on table public.web_push_subscriptions from public, anon, authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
-          grep -Fq 'grant select, insert, update, delete on table public.web_push_subscriptions to authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
+          grep -Fq 'REVOKE ALL PRIVILEGES ON TABLE public.web_push_subscriptions FROM PUBLIC, anon, authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
+          grep -Fq 'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.web_push_subscriptions TO authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
           echo "CHECKPOINT: cash, tracking and security migrations"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js

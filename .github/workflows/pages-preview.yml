@@ -96,6 +96,10 @@ jobs:
           test -f source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
           grep -Fq 'get_driver_cash_held_balance' source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
           grep -Fq 'userClient.rpc("get_driver_cash_held_balance")' source/supabase/functions/driver-cash-operations/index.ts
+          test -f source/supabase/migrations/20261129203000_harden_driver_cash_function_search_path.sql
+          grep -Fq "set search_path = '';" source/supabase/migrations/20261129203000_harden_driver_cash_function_search_path.sql
+          grep -Fq 'revoke all on function public.reconcile_driver_cash_deposit' source/supabase/migrations/20261129203000_harden_driver_cash_function_search_path.sql
+          grep -Fq 'grant execute on function public.reconcile_driver_cash_deposit' source/supabase/migrations/20261129203000_harden_driver_cash_function_search_path.sql
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
@@ -204,3 +208,5 @@ jobs:
 # Rebuild preview with hardened verified-PIN delivery completion and settlement retry safety (source commit 80b68e73698708a48207a8f14cede813406797cf).
 
 # Customer booking asset cache refresh: source commit 48c2adb9256f240d921be9e99f9f08cfce86d2d3.
+
+# Rebuild staging preview with hardened cash RPC search paths and grants.

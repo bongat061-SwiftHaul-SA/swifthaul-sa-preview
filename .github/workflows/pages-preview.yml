@@ -176,7 +176,7 @@ jobs:
           node --check source/apps/driver/public/live-location.js
           grep -Fq 'dispatches-rendered' source/apps/driver/public/live-location.js
           grep -Fq "new CustomEvent('dispatches-rendered'" source/apps/driver/public/operations.js
-          grep -Fq 'live-location.js?v=driver-gps-render-event-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'live-location.js?v=driver-gps-render-event-20261129-v3' source/apps/driver/public/index.html
           grep -Fq '#d9dde3' source/dist/driver/live-location.js
           grep -Fq 'background:#f7f8fa' source/dist/driver/live-location.js
           grep -Fq 'Driver’s licence' source/dist/driver/driver-application.js

@@ -176,6 +176,15 @@ jobs:
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js
+          grep -Fq "I've arrived at pickup" source/dist/driver/operations.js
+          grep -Fq "action: 'arrive_pickup'" source/dist/driver/operations.js
+          grep -Fq "I've arrived at drop-off" source/dist/driver/operations.js
+          grep -Fq "action: 'arrive_dropoff'" source/dist/driver/operations.js
+          grep -Fq 'delivery-checkpoint-saved' source/dist/driver/app.css
+          grep -Fq 'operations.js?v=driver-arrival-checkpoints-20261129-v1' source/dist/driver/index.html
+          grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts
+          echo "CHECKPOINT: Driver pickup and drop-off arrival actions"
           node --check source/apps/driver/public/live-location.js
           grep -Fq 'dispatches-rendered' source/apps/driver/public/live-location.js
           grep -Fq 'Location permission denied. Allow location access' source/apps/driver/public/live-location.js
@@ -316,3 +325,5 @@ jobs:
 # Admin live GPS now refreshes active delivery locations every 15 seconds while the dispatch page is visible; source commit 1a72a3164fd2e29d5fc911912590b924815d870f.
 
 # Customer and Company Admin delivery-progress cards, staging source commits c5361f2d, c9e7e2ae, 81cc451f, 73c4ec0c, 9fa6b424, 8aa55b4c.
+
+# Driver UI now exposes backend-required pickup/drop-off arrival checkpoints, source commits 2b690c70, fcafdf3c, 5d552c49.

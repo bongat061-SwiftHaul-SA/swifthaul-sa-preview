@@ -233,6 +233,7 @@ jobs:
           grep -Fq 'driver-payout-history-20261129-v1' source/dist/driver/index.html
           grep -Fq 'Paystack reports success. Waiting for the signed webhook' source/dist/company/payouts.js
           grep -Fq 'Paystack transfer: ' source/dist/driver/payouts.js
+          grep -Fq 'In staging, approved requests can use a Paystack test transfer' source/dist/driver/index.html
           grep -Fq 'cash_reconciliation_required' source/supabase/functions/driver-payouts/index.ts
           grep -Fq 'paystack_transfer_must_finish_before_manual_payment' source/supabase/functions/driver-payouts/index.ts
           grep -Fq 'outstandingCash>0' source/supabase/functions/paystack-driver-payout/index.ts

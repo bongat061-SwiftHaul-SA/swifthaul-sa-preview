@@ -324,7 +324,7 @@ jobs:
           echo "CHECKPOINT: Customer and Driver one-at-a-time views"
           grep -Fq 'driver-delivery-picker' source/dist/driver/app.css
           grep -Fq 'driver-secondary-details' source/dist/driver/app.css
-          grep -Fq 'Performance, route preferences &amp; earnings' source/dist/driver/operations.js
+          grep -Fq 'Performance, route preferences & earnings' source/dist/driver/operations.js
           node --check source/public/workspace-courier-nav.js
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
@@ -405,3 +405,5 @@ jobs:
 # Use a direct exact check for Driver bottom tabs; Company Admin retains its own map tab.
 
 # Driver dispatch secondary performance, itinerary and earnings content is collapsed by default.
+
+# Correct literal ampersand in Driver secondary panel validation.

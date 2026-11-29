@@ -60,6 +60,7 @@ jobs:
           test -f source/dist/customer/customer-bookings.css
           grep -Fq '#ordersContainer>.order' source/dist/customer/customer-bookings.css
           node --check source/public/booking-wizard.js
+          echo "CHECKPOINT: customer booking and driver terms"
           test -f source/dist/driver/index.html
           test -f source/dist/driver/terms.html
           grep -Fq 'Driver Terms &amp; Conditions' source/dist/driver/terms.html
@@ -75,6 +76,7 @@ jobs:
           grep -Fq 'LIVE · ' source/public/live-location-view.js
           grep -Fq 'ageMs > 60000' source/public/live-location-view.js
           node --input-type=module --check < source/public/track-page.js
+          echo "CHECKPOINT: tracking page"
           grep -Fq 'latest-status-event-20261129' source/dist/public/track.html
           grep -Fq 'reverse().find(e=>e.new_status===key)' source/dist/public/track-page.js
           grep -Fq 'track-page.css?v=customer-tracking-refresh-20261129-v1' source/dist/public/track.html
@@ -99,11 +101,13 @@ jobs:
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/apps/company/public/operations.js
+          echo "CHECKPOINT: company operations syntax"
           grep -Fq 'failed_delivery_reassign' source/dist/company/operations.js
           grep -Fq 'failed_delivery_reassign' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'reassign_failed_delivery_atomic' source/supabase/functions/dispatch-operations/index.ts
           test -f source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
           grep -Fq 'reassign_failed_delivery_atomic' source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
+          echo "CHECKPOINT: dispatch reassignment migration"
           test -f source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
           grep -Fq 'get_driver_cash_held_balance' source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
           grep -Fq 'userClient.rpc("get_driver_cash_held_balance")' source/supabase/functions/driver-cash-operations/index.ts
@@ -130,6 +134,7 @@ jobs:
           test -f source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
           grep -Fq 'revoke all privileges on table public.web_push_subscriptions from public, anon, authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
           grep -Fq 'grant select, insert, update, delete on table public.web_push_subscriptions to authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
+          echo "CHECKPOINT: cash, tracking and security migrations"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
@@ -148,6 +153,7 @@ jobs:
           grep -Fq 'legal_acceptance_register' source/supabase/functions/driver-onboarding/index.ts
           grep -Fq 'terms_accepted' source/dist/driver/driver-application.js
           test -f source/supabase/functions/admin-legal-register/index.ts
+          echo "CHECKPOINT: driver documents and legal register"
           test -f source/supabase/migrations/20261129180000_create_legal_acceptance_register.sql
           node --check source/apps/company/public/dash-rewards-admin.js
           grep -Fq 'customer-activity-admin' source/apps/company/public/customer-directory-admin.js
@@ -195,6 +201,7 @@ jobs:
           grep -Fq 'list_cashouts' source/dist/company/dash-rewards-admin.js
           grep -Fq 'review_round' source/dist/company/dash-rewards-admin.js
           grep -Fq 'dash-rewards' source/dist/company/section-pages.js
+          echo "CHECKPOINT: rewards review bundle"
           echo "Verified staging customer rewards, voucher terms and Admin round/voucher review."
 
       - name: Configure GitHub Pages

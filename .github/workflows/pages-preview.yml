@@ -161,7 +161,7 @@ jobs:
           grep -Fq 'driver-location?waybill=' source/dist/company/operations.js
           grep -Fq 'Live GPS · last update ' source/dist/company/operations.js
           grep -Fq 'gpsRefreshTimer = setInterval' source/dist/company/operations.js
-          grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html
+          grep -Fq 'operations.js?v=admin-dispatch-assignment-20261129-v1' source/dist/company/index.html
           grep -Fq 'liveGps.refreshGps = refreshLiveGps' source/dist/company/operations.js
           grep -Fq 'GPS unavailable · the driver is not currently sharing a recent location.' source/dist/company/operations.js
           grep -Fq 'company-live-gps' source/dist/company/app.css
@@ -372,7 +372,7 @@ jobs:
           grep -Fq 'appendAdminDeliveryProgress' source/dist/company/operations.js || { echo "FAILED ASSERTION: grep -Fq 'appendAdminDeliveryProgress' source/dist/company/operations.js"; exit 1; }
           grep -Fq 'admin-delivery-progress' source/dist/company/operations.js || { echo "FAILED ASSERTION: grep -Fq 'admin-delivery-progress' source/dist/company/operations.js"; exit 1; }
           grep -Fq 'admin-progress-steps' source/dist/company/company-section-pages.css || { echo "FAILED ASSERTION: grep -Fq 'admin-progress-steps' source/dist/company/company-section-pages.css"; exit 1; }
-          grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html || { echo "FAILED ASSERTION: grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html"; exit 1; }
+          grep -Fq 'operations.js?v=admin-dispatch-assignment-20261129-v1' source/dist/company/index.html || { echo "FAILED ASSERTION: grep -Fq 'operations.js?v=admin-dispatch-assignment-20261129-v1' source/dist/company/index.html"; exit 1; }
           test -f source/dist/public/workspace-courier-nav.js || { echo "FAILED ASSERTION: test -f source/dist/public/workspace-courier-nav.js"; exit 1; }
           test -f source/dist/public/workspace-courier-nav.css || { echo "FAILED ASSERTION: test -f source/dist/public/workspace-courier-nav.css"; exit 1; }
           grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/driver/index.html || { echo "FAILED ASSERTION: grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/driver/index.html"; exit 1; }

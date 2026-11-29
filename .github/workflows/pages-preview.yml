@@ -115,6 +115,9 @@ jobs:
           grep -Fq 'Live GPS · last update ' source/dist/company/operations.js
           grep -Fq 'GPS unavailable · the driver is not currently sharing a recent location.' source/dist/company/operations.js
           grep -Fq 'company-live-gps' source/dist/company/app.css
+          grep -Fq 'View driver on map' source/dist/company/operations.js
+          grep -Fq 'google.com/maps/search/?api=1&query=' source/dist/company/operations.js
+          grep -Fq 'company-live-gps-map-link' source/dist/company/app.css
           grep -Fq 'Customer counteroffer awaiting your decision' source/dist/company/operations.js
           grep -Fq 'd13ad963-4181-4418-ad18-716321dcea13' source/dist/company/operations.js
           test -f source/supabase/migrations/20261129075612_staging_test_driver_booking_scope_and_bypass.sql

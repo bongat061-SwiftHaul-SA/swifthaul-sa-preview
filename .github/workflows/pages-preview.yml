@@ -134,7 +134,18 @@ jobs:
           test -f source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
           grep -Fq 'REVOKE ALL PRIVILEGES ON TABLE public.web_push_subscriptions FROM PUBLIC, anon, authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
           grep -Fq 'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.web_push_subscriptions TO authenticated' source/supabase/migrations/20261129235000_lock_down_web_push_subscription_table.sql
-          echo "CHECKPOINT: cash, tracking and security migrations"
+          test -f source/supabase/migrations/20261129235500_optimize_driver_cash_read_policies.sql
+          grep -Fq '(SELECT auth.uid())' source/supabase/migrations/20261129235500_optimize_driver_cash_read_policies.sql
+          test -f source/supabase/migrations/20261129240000_index_cash_and_payout_foreign_keys.sql
+          grep -Fq 'driver_cash_clearing_deposit_id_idx' source/supabase/migrations/20261129240000_index_cash_and_payout_foreign_keys.sql
+          grep -Fq 'paystack_refund_records_initiated_by_idx' source/supabase/migrations/20261129240000_index_cash_and_payout_foreign_keys.sql
+          test -f source/supabase/migrations/20261129250000_index_driver_upload_payout_and_document_audit_fks.sql
+          grep -Fq 'driver_upload_tickets_driver_user_id_idx' source/supabase/migrations/20261129250000_index_driver_upload_payout_and_document_audit_fks.sql
+          grep -Fq 'document_access_logs_document_id_idx' source/supabase/migrations/20261129250000_index_driver_upload_payout_and_document_audit_fks.sql
+          test -f source/supabase/migrations/20261129251000_index_pickup_approach_driver_references.sql
+          grep -Fq 'customer_bookings_pickup_approach_driver_user_id_idx' source/supabase/migrations/20261129251000_index_pickup_approach_driver_references.sql
+          grep -Fq 'delivery_quotes_pickup_approach_driver_user_id_idx' source/supabase/migrations/20261129251000_index_pickup_approach_driver_references.sql
+          echo "CHECKPOINT: cash, tracking, security and FK index migrations"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js

@@ -58,6 +58,8 @@ jobs:
 
       - name: Verify platform entry points and Dash Rewards integration
         run: |
+          set -Eeuo pipefail
+          trap 'echo "FAILED at line ${LINENO}: ${BASH_COMMAND}"' ERR
           test -f source/dist/customer/customer.html
           test -f source/dist/customer/terms.html
           grep -Fq 'Read Customer Protection &amp; Handling Terms and Conditions' source/dist/customer/customer.html

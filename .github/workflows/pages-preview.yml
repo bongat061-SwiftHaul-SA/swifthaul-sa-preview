@@ -356,7 +356,10 @@ jobs:
           grep -Fq 'Help & support' source/dist/public/workspace-courier-nav.js
           grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
           grep -Fq 'courier-bottom-nav' source/dist/public/workspace-courier-nav.js
-          echo "CHECKPOINT: mobile viewport fit and complete Customer/Driver navigation"
+          grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
+          grep -Fq 'overflow-y: auto !important' source/dist/public/mobile-workspace-fit.css
+          grep -Fq 'max-height: calc(100dvh' source/dist/public/mobile-workspace-fit.css
+          echo "CHECKPOINT: mobile viewport fit, contained More menus and complete Customer/Driver navigation"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

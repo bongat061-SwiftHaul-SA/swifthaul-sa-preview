@@ -208,6 +208,7 @@ jobs:
           node --check source/public/sw.js
           node --check source/apps/driver/public/sw.js
           grep -Fq 'swifthaul:open-booking' source/dist/customer/customer-pages.js
+          grep -Fq 'pendingWaybill' source/dist/customer/customer-pages.js
           grep -Fq 'requestedDriverWaybill' source/dist/driver/operations.js
           grep -Fq 'swifthaul:push-notification' source/dist/public/sw.js
           grep -Fq 'swifthaul:push-notification' source/dist/driver/sw.js
@@ -331,7 +332,7 @@ jobs:
           grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/driver/index.html || { echo "FAILED ASSERTION: grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/driver/index.html"; exit 1; }
           grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/company/index.html || { echo "FAILED ASSERTION: grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/company/index.html"; exit 1; }
           grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/company/index.html || { echo "FAILED ASSERTION: grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/company/index.html"; exit 1; }
-          grep -Fq 'customer-pages.js?v=customer-single-order-20261129-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: grep -Fq 'customer-pages.js?v=customer-single-order-20261129-v1' source/dist/customer/customer.html"; exit 1; }
+          grep -Fq 'customer-pages.js?v=customer-notification-deeplink-20261129-v2' source/dist/customer/customer.html || { echo "FAILED ASSERTION: grep -Fq 'customer-pages.js?v=customer-single-order-20261129-v1' source/dist/customer/customer.html"; exit 1; }
           grep -Fq 'customer-dashboard.css?v=customer-single-order-20261129-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: grep -Fq 'customer-dashboard.css?v=customer-single-order-20261129-v1' source/dist/customer/customer.html"; exit 1; }
           grep -Fq 'customer-more-panel' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: grep -Fq 'customer-more-panel' source/dist/customer/customer-pages.js"; exit 1; }
           grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css || { echo "FAILED ASSERTION: grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css"; exit 1; }

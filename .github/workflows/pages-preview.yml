@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Dispatch map refresh: live driver marker appears on the planned road route when GPS sharing is active.
+# Customer live tracking switched to Google Maps with road directions and a live driver marker.
 # Customer live tracking now includes saved pickup/drop-off context and a dashed route overview; no turn-by-turn claim.
 # Driver active trip layout refresh: map-first route and expandable secondary details.
 # Driver live GPS controls now use the approved silver/neutral interface (source commit f3e87399886ef9eb0de3b9f595de13a370113586).
@@ -117,6 +117,12 @@ jobs:
           node --input-type=module --check < source/public/live-location-view.js
           grep -Fq 'customer-live-route-context-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'pickupLat' source/dist/customer/customer.js
+          grep -Fq 'Google Maps tracking appears while the driver has enabled location sharing.' source/dist/customer/live-location-view.js
+          grep -Fq 'SwiftHaulGoogleMaps.load' source/dist/customer/live-location-view.js
+          grep -Fq 'new maps.DirectionsService()' source/dist/customer/live-location-view.js
+          grep -Fq 'new maps.Polyline' source/dist/customer/live-location-view.js
+          grep -Fq 'customer-google-live-map-20261129-v1' source/dist/customer/customer.html
+          ! grep -Fq 'new maplibregl.Map' source/dist/customer/live-location-view.js
           grep -Fq 'booking-route-overview-line' source/dist/customer/live-location-view.js
           grep -Fq 'Dashed line is a location overview' source/dist/customer/live-location-view.js
           grep -Fq 'trackingEnabled' source/dist/customer/live-location-view.js

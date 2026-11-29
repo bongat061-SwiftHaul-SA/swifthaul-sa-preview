@@ -107,6 +107,10 @@ jobs:
           grep -Fq 'counter_offer_decision' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq "action: 'counter_offer_decision', decision: 'accepted'" source/dist/company/operations.js
           grep -Fq "action: 'counter_offer_decision', decision: 'rejected'" source/dist/company/operations.js
+          grep -Fq 'Live dispatch overview' source/dist/company/operations.js
+          grep -Fq 'Needs assignment' source/dist/company/operations.js
+          grep -Fq 'Search waybill, pickup, drop-off or driver' source/dist/company/operations.js
+          grep -Fq 'dispatch-stat-grid' source/dist/company/app.css
           grep -Fq 'Customer counteroffer awaiting your decision' source/dist/company/operations.js
           grep -Fq 'd13ad963-4181-4418-ad18-716321dcea13' source/dist/company/operations.js
           test -f source/supabase/migrations/20261129075612_staging_test_driver_booking_scope_and_bypass.sql

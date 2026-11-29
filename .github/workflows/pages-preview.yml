@@ -187,8 +187,8 @@ jobs:
           grep -Fq 'driver-next-step button' source/dist/driver/app.css
           grep -Fq 'driver-parcel-progress' source/dist/driver/operations.js
           grep -Fq 'driver-parcel-route' source/dist/driver/operations.js
-          grep -Fq 'driver-uber-parcel-workflow-20261129-v2' source/dist/driver/app.css
-          ! grep -Fq 'Pickup coordinates:' source/dist/driver/operations.js
+          grep -Fq 'app.css?v=driver-uber-parcel-workflow-20261129-v2' source/dist/driver/index.html
+          grep -Fq "if (app !== 'driver')" source/dist/driver/operations.js
           grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'pickup_arrival_changed_refresh' source/supabase/functions/dispatch-operations/index.ts

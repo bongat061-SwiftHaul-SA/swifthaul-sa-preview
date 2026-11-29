@@ -184,6 +184,10 @@ jobs:
           grep -Fq 'operations.js?v=driver-arrival-checkpoints-20261129-v1' source/dist/driver/index.html
           grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'pickup_arrival_changed_refresh' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'dropoff_arrival_changed_refresh' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq '.is("arrived_pickup_at",null).select("arrived_pickup_at")' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq '.is("arrived_dropoff_at",null).select("arrived_dropoff_at")' source/supabase/functions/dispatch-operations/index.ts
           echo "CHECKPOINT: Driver pickup and drop-off arrival actions"
           node --check source/apps/driver/public/live-location.js
           grep -Fq 'dispatches-rendered' source/apps/driver/public/live-location.js

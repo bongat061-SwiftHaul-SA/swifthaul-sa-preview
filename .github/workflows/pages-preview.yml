@@ -323,7 +323,7 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const source = fs.readFileSync('source/dist/public/workspace-courier-nav.js','utf8');
-          const driverTabs = source.match(/const primary = app === 'driver'\\s*\\? \\[(.*?)\\]\\s*:/s)?.[1];
+          const driverTabs = source.match(/const primary = app === 'driver'\s*\? \[(.*?)\]\s*:/s)?.[1];
           if (!driverTabs || /key:'map'/.test(driverTabs)) throw new Error('Driver navigation still exposes a separate Map tab');
           NODE
           grep -Fq 'driver-delivery-picker' source/dist/driver/app.css

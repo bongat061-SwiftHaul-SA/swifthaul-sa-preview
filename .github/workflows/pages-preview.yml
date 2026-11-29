@@ -240,6 +240,8 @@ jobs:
           grep -Fq 'Paystack transfers are test-mode only in staging' source/dist/company/index.html
           grep -Fq 'requestLedgerNet===0' source/supabase/functions/paystack-driver-payout/index.ts
           grep -Fq 'requestLedgerNet!==-amount' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq 'API response only acknowledges initiation' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq '.eq("status","initiating")' source/supabase/functions/paystack-driver-payout/index.ts
           ! grep -Fq 'paystack-payout-release:' source/supabase/functions/paystack-driver-payout/index.ts
           grep -Fq 'Keep the payout amount reserved while a transfer fails or is reversed' source/supabase/functions/paystack-webhook/index.ts
           grep -Fq 'request.admin_reference===ref' source/supabase/functions/paystack-webhook/index.ts

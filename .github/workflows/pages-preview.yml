@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Customer live-driver tracking silver/navy refresh, GPS freshness messaging, final syntax validation.
+# Customer live-driver tracking silver/navy refresh, GPS freshness messaging, syntax-checked staging build.
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 
 on:

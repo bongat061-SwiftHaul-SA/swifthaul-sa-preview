@@ -172,3 +172,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Customer delivery progress timeline build 2026-11-29.
+# Rebuild staging preview with Admin dispatch eligibility and visible assignment feedback fix.

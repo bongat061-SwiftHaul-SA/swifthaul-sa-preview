@@ -401,6 +401,12 @@ jobs:
           grep -Fq 'Performance, route preferences & earnings' source/dist/driver/operations.js || { echo "FAILED ASSERTION: grep -Fq 'Performance, route preferences & earnings' source/dist/driver/operations.js"; exit 1; }
           node --check source/public/workspace-courier-nav.js || { echo "FAILED ASSERTION: node --check source/public/workspace-courier-nav.js"; exit 1; }
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
+          node --check source/apps/company/public/financial-dashboard.js
+          grep -Fq 'Delivery settlement checks' source/apps/company/public/financial-dashboard.js
+          grep -Fq 'eligible_verified_paid_deliveries' source/supabase/functions/admin-financials/index.ts
+          grep -Fq 'awaiting_recipient_pin' source/supabase/functions/admin-financials/index.ts
+          grep -Fq 'settlement-reconciliation-20261130-v1' source/dist/company/index.html
+          echo "CHECKPOINT: Admin delivery settlement reconciliation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
 
 
@@ -521,3 +527,5 @@ jobs:
 # Rebuild app header square-logo update
 
 # Rebuild after app header CSS cache refresh
+
+# Rebuild staging preview with Admin delivery settlement reconciliation metrics, source commits 9c6fcef27ded4f1a1ffe7c3487160a897c6c7ef6 and a49d83590bfcf9c866a5b7ae3a9033ce8c1a6d63.

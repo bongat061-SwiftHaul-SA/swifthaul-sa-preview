@@ -122,7 +122,7 @@ jobs:
           grep -Fq 'driver-location?waybill=' source/dist/company/operations.js
           grep -Fq 'Live GPS · last update ' source/dist/company/operations.js
           grep -Fq 'gpsRefreshTimer = setInterval' source/dist/company/operations.js
-          grep -Fq 'operations.js?v=admin-delivery-progress-20261129-v1' source/dist/company/index.html
+          grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html
           grep -Fq 'liveGps.refreshGps = refreshLiveGps' source/dist/company/operations.js
           grep -Fq 'GPS unavailable · the driver is not currently sharing a recent location.' source/dist/company/operations.js
           grep -Fq 'company-live-gps' source/dist/company/app.css

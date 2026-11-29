@@ -93,6 +93,11 @@ jobs:
           grep -Fq 'reassign_failed_delivery_atomic' source/supabase/functions/dispatch-operations/index.ts
           test -f source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
           grep -Fq 'reassign_failed_delivery_atomic' source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
+          test -f source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
+          grep -Fq 'get_driver_cash_held_balance' source/supabase/migrations/20261129200000_driver_cash_exact_balance.sql
+          grep -Fq 'userClient.rpc("get_driver_cash_held_balance")' source/supabase/functions/driver-cash-operations/index.ts
+          node --check source/apps/driver/public/cash-management.js
+          node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js
@@ -193,3 +198,5 @@ jobs:
 # Atomic failed-delivery reassignment transaction validation, source commit 44e047ee3f056c43bf78027ba47e4c73dbc0f0ce.
 
 # Rebuild staging preview with resumable Paystack checkout for accepted bookings.
+
+# Rebuild staging preview with exact driver cash-held liability balance.

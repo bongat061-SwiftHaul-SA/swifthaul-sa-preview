@@ -348,8 +348,8 @@ jobs:
           test -f source/dist/public/mobile-workspace-fit.css
           grep -Fq 'viewport-fit=cover' source/dist/customer/customer.html
           grep -Fq 'viewport-fit=cover' source/dist/driver/index.html
-          grep -Fq 'mobile-workspace-fit.css?v=mobile-fullscreen-20261129-v1' source/dist/customer/customer.html
-          grep -Fq 'mobile-workspace-fit.css?v=mobile-fullscreen-20261129-v1' source/dist/driver/index.html
+          grep -Fq 'mobile-workspace-fit.css?v=more-panel-fit-20261129-v2' source/dist/customer/customer.html
+          grep -Fq 'mobile-workspace-fit.css?v=more-panel-fit-20261129-v2' source/dist/driver/index.html
           node --check source/public/customer-pages.js
           node --check source/public/workspace-courier-nav.js
           grep -Fq 'Help &amp; support' source/dist/customer/customer-pages.js

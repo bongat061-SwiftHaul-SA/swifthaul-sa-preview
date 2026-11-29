@@ -7,6 +7,7 @@ name: Publish isolated SwiftHaul staging preview
 # Driver GPS heartbeat fix: refresh device location every 8 seconds even when stationary.
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 # Customer live tracking gracefully reports GPS updates when map tiles or MapLibre are unavailable.
+# Booking push alerts: fix service-worker auth, notify assigned drivers and customer journey milestones.
 
 on:
   push:
@@ -191,6 +192,14 @@ jobs:
           grep -Fq 'customer_bookings_pickup_approach_driver_user_id_idx' source/supabase/migrations/20261129251000_index_pickup_approach_driver_references.sql
           grep -Fq 'delivery_quotes_pickup_approach_driver_user_id_idx' source/supabase/migrations/20261129251000_index_pickup_approach_driver_references.sql
           echo "CHECKPOINT: cash, tracking, security and FK index migrations"
+          node --check source/public/push-notifications.js
+          node --check source/apps/driver/public/push-notifications.js
+          grep -Fq 'match(/^Bearer\\s+(.+)$/i)' source/supabase/functions/push-notifications/index.ts
+          grep -Fq 'requestedTarget.startsWith("./")' source/supabase/functions/push-notifications/index.ts
+          grep -Fq 'sendPush(driver.user_id,"New delivery assigned"' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'driver_en_route_pickup' source/supabase/functions/dispatch-operations/index.ts
+          node source/tests/notification-service-static-check.cjs
+          echo "CHECKPOINT: booking push notifications and journey alerts"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js

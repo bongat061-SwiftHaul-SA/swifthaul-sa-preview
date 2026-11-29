@@ -191,3 +191,5 @@ jobs:
 # Rebuild with the accept-first driver assignment and customer payment workflow, staging source commit 986b15c503b362c0a4b128a3f6348a72e18e9fd4.
 
 # Atomic failed-delivery reassignment transaction validation, source commit 44e047ee3f056c43bf78027ba47e4c73dbc0f0ce.
+
+# Rebuild staging preview with resumable Paystack checkout for accepted bookings.

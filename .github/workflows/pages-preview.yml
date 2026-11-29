@@ -198,7 +198,7 @@ jobs:
           grep -Fq 'requestedTarget.startsWith("./")' source/supabase/functions/push-notifications/index.ts
           grep -Fq 'sendPush(driver.user_id,"New delivery assigned"' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'driver_en_route_pickup' source/supabase/functions/dispatch-operations/index.ts
-          node source/tests/notification-service-static-check.cjs
+          (cd source && node tests/notification-service-static-check.cjs)
           echo "CHECKPOINT: booking push notifications and journey alerts"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js

@@ -227,6 +227,18 @@ jobs:
           echo "CHECKPOINT: booking push notifications and journey alerts"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
+          node --check source/apps/company/public/payouts.js
+          node --check source/apps/driver/public/payouts.js
+          grep -Fq 'driver-payout-confirmation-20261129-v1' source/dist/company/index.html
+          grep -Fq 'driver-payout-history-20261129-v1' source/dist/driver/index.html
+          grep -Fq 'Paystack reports success. Waiting for the signed webhook' source/dist/company/payouts.js
+          grep -Fq 'Paystack transfer: ' source/dist/driver/payouts.js
+          grep -Fq 'cash_reconciliation_required' source/supabase/functions/driver-payouts/index.ts
+          grep -Fq 'paystack_transfer_must_finish_before_manual_payment' source/supabase/functions/driver-payouts/index.ts
+          grep -Fq 'outstandingCash>0' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq 'secret.startsWith("sk_test_")' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq 'Paystack transfers are test-mode only in staging' source/dist/company/index.html
+          echo "CHECKPOINT: delivery earnings and driver payout reconciliation"
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js

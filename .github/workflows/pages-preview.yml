@@ -68,6 +68,9 @@ jobs:
           test -f source/dist/index.html
           test -f source/dist/.nojekyll
           node --check source/public/customer.js
+          node --check source/public/track-page.js
+          grep -Fq 'latest-status-event-20261129' source/dist/track.html
+          grep -Fq 'reverse().find(e=>e.new_status===key)' source/dist/track-page.js
           node --check source/public/driver-dash.js
           grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/driver-dash.js

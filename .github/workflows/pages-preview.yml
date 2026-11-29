@@ -242,3 +242,5 @@ jobs:
 # Rebuild staging preview with hardened cash RPC search paths and grants.
 
 # Rebuild staging preview with inline Admin booking assignment confirmation and backend error visibility (source commit af6826563bc8336b47224811addec5087c184519).
+
+# Include compact mobile-safe Admin dispatch assignment controls, source commit 2310f5a6128427b67aaa4962a0609a9550b12587.

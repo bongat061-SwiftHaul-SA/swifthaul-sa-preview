@@ -90,6 +90,9 @@ jobs:
           node --check source/apps/company/public/operations.js
           grep -Fq 'failed_delivery_reassign' source/dist/company/operations.js
           grep -Fq 'failed_delivery_reassign' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'reassign_failed_delivery_atomic' source/supabase/functions/dispatch-operations/index.ts
+          test -f source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
+          grep -Fq 'reassign_failed_delivery_atomic' source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js
@@ -186,3 +189,5 @@ jobs:
 # Date-filtered Admin delivery performance reports 2026-11-29.
 
 # Rebuild with the accept-first driver assignment and customer payment workflow, staging source commit 986b15c503b362c0a4b128a3f6348a72e18e9fd4.
+
+# Atomic failed-delivery reassignment transaction validation, source commit 44e047ee3f056c43bf78027ba47e4c73dbc0f0ce.

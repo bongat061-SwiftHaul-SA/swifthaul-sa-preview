@@ -6,6 +6,7 @@ name: Publish isolated SwiftHaul staging preview
 # Customer live-driver tracking silver/navy refresh, GPS freshness messaging, syntax-checked staging build.
 # Driver GPS heartbeat fix: refresh device location every 8 seconds even when stationary.
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
+# Customer live tracking gracefully reports GPS updates when map tiles or MapLibre are unavailable.
 
 on:
   push:

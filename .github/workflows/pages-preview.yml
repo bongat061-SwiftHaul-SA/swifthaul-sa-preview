@@ -120,9 +120,13 @@ jobs:
           grep -Fq 'booking-route-overview-line' source/dist/customer/live-location-view.js
           grep -Fq 'Dashed line is a location overview' source/dist/customer/live-location-view.js
           grep -Fq 'trackingEnabled' source/dist/customer/live-location-view.js
+          grep -Fq 'functions/v1/driver-location' source/dist/customer/live-location-view.js
+          grep -Fq 'SUPABASE_PUBLISHABLE_KEY' source/dist/customer/live-location-view.js
+          grep -Fq 'content-type' source/dist/customer/live-location-view.js
+          grep -Fq 'type="module" src="live-location-view.js?v=customer-live-map-json-fix-20261129-v1"' source/dist/customer/customer.html
           grep -Fq 'refreshing || !trackingEnabled || document.hidden' source/dist/customer/live-location-view.js
           grep -Fq 'visibilitychange' source/dist/customer/live-location-view.js
-          grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v2' source/dist/customer/customer.html
+          grep -Fq 'live-location-view.js?v=customer-live-map-json-fix-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v2' source/dist/company/index.html
           echo "CHECKPOINT: customer live driver route context"
           echo "CHECKPOINT: company operations and live map marker"

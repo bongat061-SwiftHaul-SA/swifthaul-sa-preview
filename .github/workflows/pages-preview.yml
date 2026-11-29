@@ -200,3 +200,5 @@ jobs:
 # Rebuild staging preview with resumable Paystack checkout for accepted bookings.
 
 # Rebuild staging preview with exact driver cash-held liability balance.
+
+# Rebuild preview with hardened verified-PIN delivery completion and settlement retry safety (source commit 80b68e73698708a48207a8f14cede813406797cf).

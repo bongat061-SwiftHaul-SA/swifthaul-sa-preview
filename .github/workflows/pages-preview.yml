@@ -409,3 +409,5 @@ jobs:
 # Correct literal ampersand in Driver secondary panel validation.
 
 # Add explicit failure labels to single-booking and Driver dispatch preview checks.
+
+# Rebuild after refreshing the Company Admin shared navigation script cache.

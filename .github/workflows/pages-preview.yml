@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Driver onboarding upload alignment, mandatory document checklist, and Duma/Linda staging-only dispatch exception restricted to the two allowlisted staging customers.
+# Driver onboarding upload alignment, mandatory document checklist, and Duma/Linda staging-only assignment and acceptance restricted to the two allowlisted staging customers.
 # Rebuild staging preview from latest integrated source, including Driver onboarding wizard fallback correction (07c6fe7), audited legal acceptance, rewards and Admin UI.
 
 on:

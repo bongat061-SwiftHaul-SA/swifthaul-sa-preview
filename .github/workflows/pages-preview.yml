@@ -115,6 +115,8 @@ jobs:
           grep -Fq 'dispatch-stat-grid' source/dist/company/app.css
           grep -Fq 'driver-location?waybill=' source/dist/company/operations.js
           grep -Fq 'Live GPS · last update ' source/dist/company/operations.js
+          grep -Fq 'gpsRefreshTimer = setInterval' source/dist/company/operations.js
+          grep -Fq 'section.refreshGps = refreshLiveGps' source/dist/company/operations.js
           grep -Fq 'GPS unavailable · the driver is not currently sharing a recent location.' source/dist/company/operations.js
           grep -Fq 'company-live-gps' source/dist/company/app.css
           grep -Fq 'View driver on map' source/dist/company/operations.js
@@ -300,3 +302,5 @@ jobs:
 # Driver GPS rendered-card event wiring source commits f02f367feda9c37205b7bebc2239757ebe14ef4e and 82615f184439abe25cd3f15c85b7bbf3dc8a6bfe.
 
 # Driver GPS initial-fix retry diagnostics and duplicate render-event cleanup, source commits f41f8ee4a4bb37def09cc587c4ca5bca3147860b, 18e81f01fe2bd42417fe696d8d33194613927f85, 7b6631fa124e49fabab5925c1a5ceb83eca9c41f.
+
+# Admin live GPS now refreshes active delivery locations every 15 seconds while the dispatch page is visible; source commit 1a72a3164fd2e29d5fc911912590b924815d870f.

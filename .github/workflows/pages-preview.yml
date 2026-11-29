@@ -201,7 +201,7 @@ jobs:
           grep -Fq "I've arrived at drop-off" source/dist/driver/operations.js
           grep -Fq "action: 'arrive_dropoff'" source/dist/driver/operations.js
           grep -Fq 'delivery-checkpoint-saved' source/dist/driver/app.css
-          grep -Fq 'operations.js?v=driver-single-delivery-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'operations.js?v=driver-single-delivery-20261129-v4' source/dist/driver/index.html
           grep -Fq 'driver-next-step' source/dist/driver/operations.js
           grep -Fq 'YOUR NEXT STEP' source/dist/driver/operations.js
           grep -Fq 'driver-next-step button' source/dist/driver/app.css
@@ -210,7 +210,7 @@ jobs:
           grep -Fq 'driver-delivery-details' source/dist/driver/operations.js
           grep -Fq 'tracking.append(trackingHead, mapStage, tripSheet)' source/dist/driver/operations.js
           grep -Fq 'driver-delivery-details' source/dist/driver/app.css
-          grep -Fq 'app.css?v=driver-single-delivery-20261129-v2' source/dist/driver/index.html
+          grep -Fq 'app.css?v=driver-single-delivery-20261129-v3' source/dist/driver/index.html
           grep -Fq "if (app !== 'driver')" source/dist/driver/operations.js
           grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts
@@ -323,6 +323,8 @@ jobs:
           grep -Fq "key:'deliveries',label:'Deliveries',icon:'▣'},{key:'earnings',label:'Earnings',icon:'R'}]" source/dist/public/workspace-courier-nav.js
           echo "CHECKPOINT: Customer and Driver one-at-a-time views"
           grep -Fq 'driver-delivery-picker' source/dist/driver/app.css
+          grep -Fq 'driver-secondary-details' source/dist/driver/app.css
+          grep -Fq 'Performance, route preferences &amp; earnings' source/dist/driver/operations.js
           node --check source/public/workspace-courier-nav.js
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
@@ -401,3 +403,5 @@ jobs:
 # Driver dispatch list syntax fix after removing the unused standalone map preview.
 
 # Use a direct exact check for Driver bottom tabs; Company Admin retains its own map tab.
+
+# Driver dispatch secondary performance, itinerary and earnings content is collapsed by default.

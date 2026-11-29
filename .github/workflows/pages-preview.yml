@@ -1,5 +1,6 @@
 name: Publish isolated SwiftHaul staging preview
 # Dispatch map refresh: live driver marker appears on the planned road route when GPS sharing is active.
+# Customer live tracking now includes saved pickup/drop-off context and a dashed route overview; no turn-by-turn claim.
 # Driver active trip layout refresh: map-first route and expandable secondary details.
 # Driver live GPS controls now use the approved silver/neutral interface (source commit f3e87399886ef9eb0de3b9f595de13a370113586).
 # Customer live-driver tracking silver/navy refresh, GPS freshness messaging, syntax-checked staging build.
@@ -109,6 +110,13 @@ jobs:
           grep -Fq 'google-tracking-map-live-marker-20261129-v1' source/dist/company/index.html
           grep -Fq 'setDriverPosition' source/dist/public/google-tracking-map.js
           grep -Fq 'company-driver-dot' source/dist/company/operations.js
+          node --check source/apps/customer/public/customer.js
+          node --check source/apps/customer/public/live-location-view.js
+          grep -Fq 'customer-live-route-context-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'pickupLat' source/dist/customer/customer.js
+          grep -Fq 'booking-route-overview-line' source/dist/customer/live-location-view.js
+          grep -Fq 'Dashed line is a location overview' source/dist/customer/live-location-view.js
+          echo "CHECKPOINT: customer live driver route context"
           echo "CHECKPOINT: company operations and live map marker"
           grep -Fq 'failed_delivery_reassign' source/apps/company/public/operations.js
           grep -Fq 'failed_delivery_reassign' source/supabase/functions/dispatch-operations/index.ts

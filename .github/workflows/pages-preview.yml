@@ -175,8 +175,12 @@ jobs:
           node --check source/apps/driver/public/driver-application.js
           node --check source/apps/driver/public/live-location.js
           grep -Fq 'dispatches-rendered' source/apps/driver/public/live-location.js
+          grep -Fq 'Location permission denied. Allow location access' source/apps/driver/public/live-location.js
+          grep -Fq 'GPS request timed out.' source/apps/driver/public/live-location.js
+          grep -Fq 'start.disabled = false;' source/apps/driver/public/live-location.js
           grep -Fq "new CustomEvent('dispatches-rendered'" source/apps/driver/public/operations.js
-          grep -Fq 'live-location.js?v=driver-gps-render-event-20261129-v3' source/apps/driver/public/index.html
+          node -e "const s=require('fs').readFileSync('source/apps/driver/public/operations.js','utf8');const n=(s.match(/new CustomEvent\\('dispatches-rendered'/g)||[]).length;if(n!==1)throw new Error('Expected exactly one dispatches-rendered event, found '+n);"
+          grep -Fq 'live-location.js?v=driver-gps-retry-diagnostics-20261129-v4' source/apps/driver/public/index.html
           grep -Fq '#d9dde3' source/dist/driver/live-location.js
           grep -Fq 'background:#f7f8fa' source/dist/driver/live-location.js
           grep -Fq 'Driver’s licence' source/dist/driver/driver-application.js
@@ -294,3 +298,5 @@ jobs:
 # Admin dispatch live GPS status and freshness indicator, staging source commit f6af1bf161bd3d11ef2175f1f99ce2d921d5c082.
 
 # Driver GPS rendered-card event wiring source commits f02f367feda9c37205b7bebc2239757ebe14ef4e and 82615f184439abe25cd3f15c85b7bbf3dc8a6bfe.
+
+# Driver GPS initial-fix retry diagnostics and duplicate render-event cleanup, source commits f41f8ee4a4bb37def09cc587c4ca5bca3147860b, 18e81f01fe2bd42417fe696d8d33194613927f85, 7b6631fa124e49fabab5925c1a5ceb83eca9c41f.

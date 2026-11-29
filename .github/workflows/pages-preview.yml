@@ -369,3 +369,5 @@ jobs:
 # Customer and Company Admin delivery-progress cards, staging source commits c5361f2d, c9e7e2ae, 81cc451f, 73c4ec0c, 9fa6b424, 8aa55b4c.
 
 # Driver UI now exposes backend-required pickup/drop-off arrival checkpoints, source commits 2b690c70, fcafdf3c, 5d552c49.
+
+# Customer live tracking now pauses background GPS polling and prevents overlapping refresh requests.

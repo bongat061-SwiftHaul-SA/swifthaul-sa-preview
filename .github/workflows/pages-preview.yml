@@ -202,3 +202,5 @@ jobs:
 # Rebuild staging preview with exact driver cash-held liability balance.
 
 # Rebuild preview with hardened verified-PIN delivery completion and settlement retry safety (source commit 80b68e73698708a48207a8f14cede813406797cf).
+
+# Customer booking asset cache refresh: source commit 48c2adb9256f240d921be9e99f9f08cfce86d2d3.

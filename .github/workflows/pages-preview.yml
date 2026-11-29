@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Driver onboarding upload alignment, four mandatory document categories, batch upload coordination, explicit checklist label and customer-limited staging test driver safeguards and activation lockout.
+# Driver onboarding upload alignment, mandatory document checklist, and Duma/Linda staging-only dispatch exception restricted to the two allowlisted staging customers.
 # Rebuild staging preview from latest integrated source, including Driver onboarding wizard fallback correction (07c6fe7), audited legal acceptance, rewards and Admin UI.
 
 on:
@@ -78,6 +78,8 @@ jobs:
           grep -Fq 'customer-directory-admin.css' source/dist/company/index.html
           grep -Fq 'data-page="customers"' source/dist/company/index.html
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
+          node --check source/apps/company/public/operations.js
+          grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js
           grep -Fq 'Driver’s licence' source/dist/driver/driver-application.js

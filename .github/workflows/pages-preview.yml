@@ -286,6 +286,11 @@ jobs:
           grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v1' source/dist/driver/index.html
           grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v1' source/dist/company/index.html
           grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v1' source/dist/company/index.html
+          grep -Fq 'customer-pages.js?v=courier-navigation-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-dashboard.css?v=courier-navigation-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-more-panel' source/dist/customer/customer.js
+          grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css
+          node --check source/public/customer-pages.js
           node --check source/public/workspace-courier-nav.js
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"

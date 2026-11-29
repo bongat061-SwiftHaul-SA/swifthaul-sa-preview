@@ -80,7 +80,7 @@ jobs:
           test -f source/dist/index.html
           test -f source/dist/.nojekyll
           node --check source/public/customer.js
-          node --check source/public/live-location-view.js
+          node --input-type=module --check < source/public/live-location-view.js
           grep -Fq 'LIVE · ' source/public/live-location-view.js
           grep -Fq 'ageMs > 60000' source/public/live-location-view.js
           node --input-type=module --check < source/public/track-page.js
@@ -114,7 +114,7 @@ jobs:
           grep -Fq 'setDriverPosition' source/dist/public/google-tracking-map.js
           grep -Fq 'company-driver-dot' source/dist/company/operations.js
           node --check source/public/customer.js
-          node --check source/public/live-location-view.js
+          node --input-type=module --check < source/public/live-location-view.js
           grep -Fq 'customer-live-route-context-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'pickupLat' source/dist/customer/customer.js
           grep -Fq 'booking-route-overview-line' source/dist/customer/live-location-view.js

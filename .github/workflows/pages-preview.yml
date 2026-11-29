@@ -56,6 +56,9 @@ jobs:
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/public/booking-wizard.js
           grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v2' source/dist/customer/customer.html
+          grep -Fq 'customer-bookings.css?v=customer-bookings-20261129-v1' source/dist/customer/customer.html
+          test -f source/dist/customer/customer-bookings.css
+          grep -Fq '#ordersContainer>.order' source/dist/customer/customer-bookings.css
           node --check source/public/booking-wizard.js
           test -f source/dist/driver/index.html
           test -f source/dist/driver/terms.html

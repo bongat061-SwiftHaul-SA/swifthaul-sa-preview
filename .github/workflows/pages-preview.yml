@@ -332,7 +332,7 @@ jobs:
           grep -Fq 'Show route map' source/dist/driver/operations.js || { echo "FAILED ASSERTION: grep -Fq 'Show route map' source/dist/driver/operations.js"; exit 1; }
           grep -Fq 'mapStage.hidden = true' source/dist/driver/operations.js || { echo "FAILED ASSERTION: grep -Fq 'mapStage.hidden = true' source/dist/driver/operations.js"; exit 1; }
           ! grep -Fq 'href="map.html"' source/dist/driver/index.html || { echo "FAILED ASSERTION: ! grep -Fq 'href='map.html'' source/dist/driver/index.html"; exit 1; }
-          grep -Fq "key:'deliveries',label:'Deliveries',icon:'▣'},{key:'earnings',label:'Earnings',icon:'R'}]" source/dist/public/workspace-courier-nav.js || { echo "FAILED ASSERTION: grep -Fq 'key:'deliveries',label:'Deliveries',icon:'▣'},{key:'earnings',label:'Earnings',icon:'R'}]' source/dist/public/workspace-courier-nav.js"; exit 1; }
+          grep -Fq "key:'deliveries',label:'Deliveries',icon:'▣'},{key:'availability',label:'Availability',icon:'◉'},{key:'earnings',label:'Earnings',icon:'R'}]" source/dist/public/workspace-courier-nav.js || { echo "FAILED ASSERTION: grep -Fq 'key:'deliveries',label:'Deliveries',icon:'▣'},{key:'earnings',label:'Earnings',icon:'R'}]' source/dist/public/workspace-courier-nav.js"; exit 1; }
           echo "CHECKPOINT: Customer and Driver one-at-a-time views"
           grep -Fq 'driver-delivery-picker' source/dist/driver/app.css || { echo "FAILED ASSERTION: grep -Fq 'driver-delivery-picker' source/dist/driver/app.css"; exit 1; }
           grep -Fq 'driver-secondary-details' source/dist/driver/app.css || { echo "FAILED ASSERTION: grep -Fq 'driver-secondary-details' source/dist/driver/app.css"; exit 1; }

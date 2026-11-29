@@ -113,6 +113,9 @@ jobs:
           grep -Fq 'cash-receipts' source/supabase/migrations/20261129220000_enforce_driver_cash_proof_ownership.sql
           test -f source/supabase/migrations/20261129223000_revoke_unrestricted_client_table_privileges.sql
           grep -Fq 'revoke all privileges on table public.driver_document_upload_batches' source/supabase/migrations/20261129223000_revoke_unrestricted_client_table_privileges.sql
+          test -f source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
+          grep -Fq 'Assistance is free' source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
+          ! grep -Fq 'assistance_fee_cents' source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js

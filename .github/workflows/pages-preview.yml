@@ -442,3 +442,5 @@ jobs:
 # Add explicit failure labels to single-booking and Driver dispatch preview checks.
 
 # Rebuild after refreshing the Company Admin shared navigation script cache.
+
+# Notification click-through: exact waybill deep links and actionable in-app Customer alerts.

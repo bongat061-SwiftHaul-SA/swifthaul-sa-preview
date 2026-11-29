@@ -209,6 +209,7 @@ jobs:
           node --check source/apps/driver/public/sw.js
           grep -Fq 'swifthaul:open-booking' source/dist/customer/customer-pages.js
           grep -Fq 'pendingWaybill' source/dist/customer/customer-pages.js
+          grep -Fq 'pendingDriverWaybill' source/dist/driver/operations.js
           grep -Fq 'requestedDriverWaybill' source/dist/driver/operations.js
           grep -Fq 'swifthaul:push-notification' source/dist/public/sw.js
           grep -Fq 'swifthaul:push-notification' source/dist/driver/sw.js
@@ -228,7 +229,7 @@ jobs:
           grep -Fq "I've arrived at drop-off" source/dist/driver/operations.js
           grep -Fq "action: 'arrive_dropoff'" source/dist/driver/operations.js
           grep -Fq 'delivery-checkpoint-saved' source/dist/driver/app.css
-          grep -Fq 'operations.js?v=driver-single-delivery-20261129-v4' source/dist/driver/index.html
+          grep -Fq 'operations.js?v=driver-notification-deeplink-20261129-v5' source/dist/driver/index.html
           grep -Fq 'driver-next-step' source/dist/driver/operations.js
           grep -Fq 'YOUR NEXT STEP' source/dist/driver/operations.js
           grep -Fq 'driver-next-step button' source/dist/driver/app.css

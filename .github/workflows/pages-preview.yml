@@ -240,3 +240,5 @@ jobs:
 # Customer booking asset cache refresh: source commit 48c2adb9256f240d921be9e99f9f08cfce86d2d3.
 
 # Rebuild staging preview with hardened cash RPC search paths and grants.
+
+# Rebuild staging preview with inline Admin booking assignment confirmation and backend error visibility (source commit af6826563bc8336b47224811addec5087c184519).

@@ -517,3 +517,5 @@ jobs:
 
 # Rebuild after correcting the Driver and Company Admin shared splash precache paths.
 # Rebuild app header square-logo update
+
+# Rebuild after app header CSS cache refresh

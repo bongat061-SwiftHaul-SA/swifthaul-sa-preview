@@ -105,7 +105,7 @@ jobs:
           grep -Fq 'grant execute on function public.reconcile_driver_cash_deposit' source/supabase/migrations/20261129203000_harden_driver_cash_function_search_path.sql
           test -f source/supabase/migrations/20261129210000_harden_staging_driver_test_helpers.sql
           grep -Fq 'revoke all on function public.is_swifthaul_staging_test_driver' source/supabase/migrations/20261129210000_harden_staging_driver_test_helpers.sql
-          grep -Fq 'set search_path = '\'';' source/supabase/migrations/20261129210000_harden_staging_driver_test_helpers.sql
+          grep -Fq "set search_path = '';" source/supabase/migrations/20261129210000_harden_staging_driver_test_helpers.sql
           test -f source/supabase/migrations/20261129213000_harden_customer_eft_function_search_path.sql
           grep -Fq 'revoke all on function public.submit_customer_eft_proof' source/supabase/migrations/20261129213000_harden_customer_eft_function_search_path.sql
           test -f source/supabase/migrations/20261129220000_enforce_driver_cash_proof_ownership.sql

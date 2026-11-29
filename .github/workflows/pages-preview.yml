@@ -124,6 +124,9 @@ jobs:
           test -f source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
           grep -Fq 'Assistance is free' source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
           ! grep -Fq 'assistance_fee_cents' source/supabase/migrations/20261129230000_cash_receipt_uses_confirmed_booking_total.sql
+          test -f source/supabase/migrations/20261129234000_restrict_legacy_public_tracking_locations.sql
+          grep -Fq 'drop policy if exists "public active tracking location read"' source/supabase/migrations/20261129234000_restrict_legacy_public_tracking_locations.sql
+          grep -Fq 'revoke select on table public.public_tracking_locations from anon, authenticated, public' source/supabase/migrations/20261129234000_restrict_legacy_public_tracking_locations.sql
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js

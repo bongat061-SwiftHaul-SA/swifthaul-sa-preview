@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Driver live GPS controls now use the approved silver/neutral interface (source commit f3e87399886ef9eb0de3b9f595de13a370113586).
 # Customer live-driver tracking silver/navy refresh, GPS freshness messaging, syntax-checked staging build.
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 
@@ -171,6 +172,9 @@ jobs:
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js
           node --check source/apps/driver/public/driver-application.js
+          node --check source/apps/driver/public/live-location.js
+          grep -Fq '#d9dde3' source/dist/driver/live-location.js
+          grep -Fq 'background:#f7f8fa' source/dist/driver/live-location.js
           grep -Fq 'Driver’s licence' source/dist/driver/driver-application.js
           grep -Fq 'Vehicle licence disc' source/dist/driver/driver-application.js
           grep -Fq 'upload_batch_ids' source/supabase/functions/driver-onboarding/index.ts

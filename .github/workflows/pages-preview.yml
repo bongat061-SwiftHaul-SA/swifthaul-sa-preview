@@ -108,6 +108,8 @@ jobs:
           grep -Fq 'Customer counteroffer awaiting your decision' source/dist/company/operations.js
           grep -Fq 'd13ad963-4181-4418-ad18-716321dcea13' source/dist/company/operations.js
           test -f source/supabase/migrations/20261129075612_staging_test_driver_booking_scope_and_bypass.sql
+          test -f source/supabase/migrations/20261129075726_staging_test_driver_owner_hash_null_guard.sql
+          grep -Fq 'p_customer_owner_hash is null' source/supabase/migrations/20261129075726_staging_test_driver_owner_hash_null_guard.sql
           grep -Fq 'd13ad963-4181-4418-ad18-716321dcea13' source/supabase/migrations/20261129075612_staging_test_driver_booking_scope_and_bypass.sql
           grep -Fq 'reassign_failed_delivery_atomic' source/supabase/functions/dispatch-operations/index.ts
           test -f source/supabase/migrations/20261129190000_atomic_failed_delivery_reassignment.sql

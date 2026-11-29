@@ -121,6 +121,8 @@ jobs:
           grep -Fq 'Dashed line is a location overview' source/dist/customer/live-location-view.js
           grep -Fq 'trackingEnabled' source/dist/customer/live-location-view.js
           grep -Fq 'functions/v1/driver-location' source/dist/customer/live-location-view.js
+          grep -Fq 'Booking route shown. Waiting for your driver to share a live location.' source/dist/customer/live-location-view.js
+          grep -Fq 'const initialCenter = point ||' source/dist/customer/live-location-view.js
           grep -Fq 'SUPABASE_PUBLISHABLE_KEY' source/dist/customer/live-location-view.js
           grep -Fq 'content-type' source/dist/customer/live-location-view.js
           grep -Fq 'type="module" src="live-location-view.js?v=customer-live-map-json-fix-20261129-v1"' source/dist/customer/customer.html
@@ -468,3 +470,5 @@ jobs:
 
 # Notification click-through: exact waybill deep links and actionable in-app Customer alerts.
 # Foreground push alerts now relay into the open app and tap through to the booking.
+
+# Rebuild staging preview with booking route visible before fresh driver GPS is available.

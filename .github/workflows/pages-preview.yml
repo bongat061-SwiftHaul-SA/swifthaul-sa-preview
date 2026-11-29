@@ -60,8 +60,10 @@ jobs:
           test -f source/dist/driver/index.html
           test -f source/dist/driver/terms.html
           grep -Fq 'Driver Terms &amp; Conditions' source/dist/driver/terms.html
-          grep -Fq '2026-11-29-driver-terms-v2' source/dist/driver/terms.html
-          grep -Fq '2026-11-29-driver-terms-v2' source/supabase/functions/driver-onboarding/index.ts
+          grep -Fq '2026-11-29-driver-terms-v3' source/dist/driver/terms.html
+          grep -Fq 'Duma Brands (Pty) Ltd' source/dist/driver/terms.html
+          grep -Fq '2016/415279/07' source/dist/driver/terms.html
+          grep -Fq '2026-11-29-driver-terms-v3' source/supabase/functions/driver-onboarding/index.ts
           test -f source/dist/company/index.html
           test -f source/dist/index.html
           test -f source/dist/.nojekyll

@@ -284,7 +284,7 @@ jobs:
           grep -Fq 'driver-delivery-details' source/dist/driver/operations.js
           grep -Fq 'tracking.append(trackingHead, mapStage, tripSheet)' source/dist/driver/operations.js
           grep -Fq 'driver-delivery-details' source/dist/driver/app.css
-          grep -Fq 'app.css?v=driver-single-delivery-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'app.css?v=driver-square-header-logo-20261129-v1' source/dist/driver/index.html
           grep -Fq "if (app !== 'driver')" source/dist/driver/operations.js
           grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts

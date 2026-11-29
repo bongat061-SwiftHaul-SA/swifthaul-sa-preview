@@ -199,9 +199,23 @@ jobs:
           grep -Fq 'requestedTarget.startsWith("./")' source/supabase/functions/push-notifications/index.ts
           grep -Fq 'sendPush(driver.user_id,"New delivery assigned"' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'driver_en_route_pickup' source/supabase/functions/dispatch-operations/index.ts
-          grep -Fq 'push-notifications.js?v=web-push-20261129-v3' source/dist/customer/customer.html
-          grep -Fq 'push-notifications.js?v=web-push-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'push-notifications.js?v=web-push-20261129-v4' source/dist/customer/customer.html
+          grep -Fq 'push-notifications.js?v=web-push-20261129-v4' source/dist/driver/index.html
           (cd source && node tests/notification-service-static-check.cjs)
+          node --check source/public/customer-pages.js
+          node --check source/public/driver-dash.js
+          node --check source/apps/driver/public/operations.js
+          node --check source/public/sw.js
+          node --check source/apps/driver/public/sw.js
+          grep -Fq 'swifthaul:open-booking' source/dist/customer/customer-pages.js
+          grep -Fq 'requestedDriverWaybill' source/dist/driver/operations.js
+          grep -Fq 'swifthaul:push-notification' source/dist/public/sw.js
+          grep -Fq 'swifthaul:push-notification' source/dist/driver/sw.js
+          grep -Fq 'swifthaul-push-alert' source/dist/customer/push-notifications.js
+          grep -Fq 'swifthaul-push-alert' source/dist/driver/push-notifications.js
+          grep -Fq 'page=activity&waybill=' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'page=tracking&waybill=' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'page=deliveries&waybill=' source/supabase/functions/dispatch-operations/index.ts
           echo "CHECKPOINT: booking push notifications and journey alerts"
           node --check source/apps/driver/public/cash-management.js
           node --check source/apps/company/public/cash-reconciliation.js
@@ -444,3 +458,4 @@ jobs:
 # Rebuild after refreshing the Company Admin shared navigation script cache.
 
 # Notification click-through: exact waybill deep links and actionable in-app Customer alerts.
+# Foreground push alerts now relay into the open app and tap through to the booking.

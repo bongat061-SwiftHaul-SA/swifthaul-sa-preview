@@ -62,7 +62,7 @@ jobs:
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/public/booking-wizard.js
           grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v2' source/dist/customer/customer.html
-          grep -Fq 'customer-bookings.css?v=customer-delivery-progress-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-bookings.css?v=customer-single-order-20261129-v1' source/dist/customer/customer.html
           test -f source/dist/customer/customer-bookings.css
           grep -Fq '#ordersContainer>.order' source/dist/customer/customer-bookings.css
           node --check source/public/booking-wizard.js
@@ -120,8 +120,8 @@ jobs:
           grep -Fq 'trackingEnabled' source/dist/customer/live-location-view.js
           grep -Fq 'refreshing || !trackingEnabled || document.hidden' source/dist/customer/live-location-view.js
           grep -Fq 'visibilitychange' source/dist/customer/live-location-view.js
-          grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v1' source/dist/customer/customer.html
-          grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v1' source/dist/company/index.html
+          grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v2' source/dist/customer/customer.html
+          grep -Fq 'live-location-view.js?v=customer-live-polling-20261129-v2' source/dist/company/index.html
           echo "CHECKPOINT: customer live driver route context"
           echo "CHECKPOINT: company operations and live map marker"
           grep -Fq 'failed_delivery_reassign' source/apps/company/public/operations.js
@@ -201,7 +201,7 @@ jobs:
           grep -Fq "I've arrived at drop-off" source/dist/driver/operations.js
           grep -Fq "action: 'arrive_dropoff'" source/dist/driver/operations.js
           grep -Fq 'delivery-checkpoint-saved' source/dist/driver/app.css
-          grep -Fq 'operations.js?v=driver-uber-parcel-workflow-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'operations.js?v=driver-single-delivery-20261129-v2' source/dist/driver/index.html
           grep -Fq 'driver-next-step' source/dist/driver/operations.js
           grep -Fq 'YOUR NEXT STEP' source/dist/driver/operations.js
           grep -Fq 'driver-next-step button' source/dist/driver/app.css
@@ -210,7 +210,7 @@ jobs:
           grep -Fq 'driver-delivery-details' source/dist/driver/operations.js
           grep -Fq 'tracking.append(trackingHead, mapStage, tripSheet)' source/dist/driver/operations.js
           grep -Fq 'driver-delivery-details' source/dist/driver/app.css
-          grep -Fq 'app.css?v=driver-uber-parcel-workflow-20261129-v3' source/dist/driver/index.html
+          grep -Fq 'app.css?v=driver-single-delivery-20261129-v2' source/dist/driver/index.html
           grep -Fq "if (app !== 'driver')" source/dist/driver/operations.js
           grep -Fq 'if(body.action==="pickup"&&!order.arrived_pickup_at)' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'if(!order.arrived_dropoff_at)return reply(409' source/supabase/functions/dispatch-operations/index.ts
@@ -301,15 +301,27 @@ jobs:
           grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html
           test -f source/dist/public/workspace-courier-nav.js
           test -f source/dist/public/workspace-courier-nav.css
-          grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v1' source/dist/driver/index.html
-          grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v1' source/dist/driver/index.html
-          grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v1' source/dist/company/index.html
-          grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v1' source/dist/company/index.html
-          grep -Fq 'customer-pages.js?v=courier-navigation-20261129-v1' source/dist/customer/customer.html
-          grep -Fq 'customer-dashboard.css?v=courier-navigation-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/driver/index.html
+          grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/driver/index.html
+          grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v2' source/dist/company/index.html
+          grep -Fq 'workspace-courier-nav.js?v=courier-navigation-20261129-v2' source/dist/company/index.html
+          grep -Fq 'customer-pages.js?v=customer-single-order-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-dashboard.css?v=customer-single-order-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'customer-more-panel' source/dist/customer/customer-pages.js
           grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css
           node --check source/public/customer-pages.js
+          node --check source/apps/driver/public/operations.js
+          grep -Fq 'Choose a booking' source/dist/customer/customer-pages.js
+          grep -Fq 'Choose delivery to track' source/dist/customer/customer-pages.js
+          grep -Fq 'is-tracking-view' source/dist/customer/customer-pages.js
+          grep -Fq 'customer-order-picker' source/dist/customer/customer-bookings.css
+          grep -Fq 'Choose active delivery' source/dist/driver/operations.js
+          grep -Fq 'syncDriverDeliveryPicker' source/dist/driver/operations.js
+          grep -Fq 'Show route map' source/dist/driver/operations.js
+          grep -Fq 'mapStage.hidden = true' source/dist/driver/operations.js
+          ! grep -Fq 'href="map.html"' source/dist/driver/index.html
+          ! grep -Fq "{key:'map',label:'Map',href:'map.html'" source/dist/public/workspace-courier-nav.js
+          grep -Fq 'driver-delivery-picker' source/dist/driver/app.css
           node --check source/public/workspace-courier-nav.js
           echo "CHECKPOINT: Driver and Admin courier mobile navigation"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
@@ -378,3 +390,5 @@ jobs:
 # Customer live tracking now pauses background GPS polling and prevents overlapping refresh requests.
 
 # Verify live tracking suspends background polling and prevents overlapping GPS requests.
+
+# Customer Orders and Tracking now show one selected booking; Driver Dispatch shows one active delivery and the embedded map is optional. Source commits: 3aa79c8, d6da606, 9237032, 4ec02c9.

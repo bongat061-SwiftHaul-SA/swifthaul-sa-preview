@@ -74,6 +74,11 @@ jobs:
           node --input-type=module --check < source/public/track-page.js
           grep -Fq 'latest-status-event-20261129' source/dist/public/track.html
           grep -Fq 'reverse().find(e=>e.new_status===key)' source/dist/public/track-page.js
+          grep -Fq 'track-page.css?v=customer-tracking-refresh-20261129-v1' source/dist/public/track.html
+          test -f source/dist/public/track-page.css
+          grep -Fq 'id="track-refresh"' source/dist/public/track.html
+          grep -Fq 'location.reload()' source/dist/public/track-page.js
+          node --input-type=module --check < source/public/track-page.js
           node --check source/public/driver-dash.js
           grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
           grep -Fq 'swifthaul:customer-message' source/dist/customer/driver-dash.js

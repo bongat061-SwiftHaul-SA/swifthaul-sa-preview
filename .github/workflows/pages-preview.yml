@@ -104,7 +104,7 @@ jobs:
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/apps/company/public/operations.js
           echo "CHECKPOINT: company operations syntax"
-          grep -Fq 'failed_delivery_reassign' source/dist/company/operations.js
+          grep -Fq 'failed_delivery_reassign' source/apps/company/public/operations.js
           grep -Fq 'failed_delivery_reassign' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'counter_offer_decision' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq "action: 'counter_offer_decision', decision: 'accepted'" source/dist/company/operations.js

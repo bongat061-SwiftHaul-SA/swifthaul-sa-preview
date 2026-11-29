@@ -292,7 +292,7 @@ jobs:
           grep -Fq 'dash-rewards' source/dist/company/section-pages.js
           echo "CHECKPOINT: rewards review bundle"
           echo "Verified staging customer rewards, voucher terms and Admin round/voucher review."
-          grep -Fq 'customer-delivery-progress-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'customer-single-order-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'customer-delivery-progress' source/dist/customer/customer.js
           grep -Fq 'customer-progress-steps' source/dist/customer/customer-bookings.css
           grep -Fq 'appendAdminDeliveryProgress' source/dist/company/operations.js
@@ -392,3 +392,5 @@ jobs:
 # Verify live tracking suspends background polling and prevents overlapping GPS requests.
 
 # Customer Orders and Tracking now show one selected booking; Driver Dispatch shows one active delivery and the embedded map is optional. Source commits: 3aa79c8, d6da606, 9237032, 4ec02c9.
+
+# Correct the Customer page cache assertion for the single-booking redesign.

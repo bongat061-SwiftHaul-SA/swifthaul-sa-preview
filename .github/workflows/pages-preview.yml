@@ -1,6 +1,7 @@
 name: Publish isolated SwiftHaul staging preview
 # Driver live GPS controls now use the approved silver/neutral interface (source commit f3e87399886ef9eb0de3b9f595de13a370113586).
 # Customer live-driver tracking silver/navy refresh, GPS freshness messaging, syntax-checked staging build.
+# Driver GPS heartbeat fix: refresh device location every 8 seconds even when stationary.
 # Rebuild staging preview with Driver Terms v3, versioned Legal & Consent acceptance, and corrected Driver application submit form scope.
 
 on:

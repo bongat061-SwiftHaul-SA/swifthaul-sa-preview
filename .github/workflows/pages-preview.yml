@@ -292,3 +292,5 @@ jobs:
 # Include compact mobile-safe Admin dispatch assignment controls, source commit 2310f5a6128427b67aaa4962a0609a9550b12587.
 
 # Admin dispatch live GPS status and freshness indicator, staging source commit f6af1bf161bd3d11ef2175f1f99ce2d921d5c082.
+
+# Driver GPS rendered-card event wiring source commits f02f367feda9c37205b7bebc2239757ebe14ef4e and 82615f184439abe25cd3f15c85b7bbf3dc8a6bfe.

@@ -238,6 +238,14 @@ jobs:
           grep -Fq 'outstandingCash>0' source/supabase/functions/paystack-driver-payout/index.ts
           grep -Fq 'secret.startsWith("sk_test_")' source/supabase/functions/paystack-driver-payout/index.ts
           grep -Fq 'Paystack transfers are test-mode only in staging' source/dist/company/index.html
+          grep -Fq 'requestLedgerNet===0' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq 'requestLedgerNet!==-amount' source/supabase/functions/paystack-driver-payout/index.ts
+          ! grep -Fq 'paystack-payout-release:' source/supabase/functions/paystack-driver-payout/index.ts
+          grep -Fq 'Keep the payout amount reserved while a transfer fails or is reversed' source/supabase/functions/paystack-webhook/index.ts
+          grep -Fq 'request.admin_reference===ref' source/supabase/functions/paystack-webhook/index.ts
+          grep -Fq 'driverTransfer.status==="reversed"' source/supabase/functions/paystack-webhook/index.ts
+          grep -Fq 'paystack_transfer_must_finish_before_manual_payment' source/supabase/functions/driver-payouts/index.ts
+          grep -Fq 'payout_transfer_history_failed' source/supabase/functions/driver-payouts/index.ts
           echo "CHECKPOINT: delivery earnings and driver payout reconciliation"
           grep -Fq 'STAGING TEST ONLY' source/dist/company/operations.js
           node --check source/apps/company/public/driver-admin.js

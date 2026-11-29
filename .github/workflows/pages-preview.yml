@@ -284,7 +284,7 @@ jobs:
           grep -Fq 'appendAdminDeliveryProgress' source/dist/company/operations.js
           grep -Fq 'admin-delivery-progress' source/dist/company/operations.js
           grep -Fq 'admin-progress-steps' source/dist/company/company-section-pages.css
-          grep -Fq 'operations.js?v=admin-delivery-progress-20261129-v1' source/dist/company/index.html
+          grep -Fq 'operations.js?v=admin-live-map-marker-20261129-v1' source/dist/company/index.html
           test -f source/dist/public/workspace-courier-nav.js
           test -f source/dist/public/workspace-courier-nav.css
           grep -Fq 'workspace-courier-nav.css?v=courier-navigation-20261129-v1' source/dist/driver/index.html

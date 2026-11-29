@@ -194,7 +194,7 @@ jobs:
           echo "CHECKPOINT: cash, tracking, security and FK index migrations"
           node --check source/public/push-notifications.js
           node --check source/apps/driver/public/push-notifications.js
-          grep -Fq 'match(/^Bearer\\s+(.+)$/i)' source/supabase/functions/push-notifications/index.ts
+          grep -Fq 'match(/^Bearer\s+(.+)$/i)' source/supabase/functions/push-notifications/index.ts
           grep -Fq 'requestedTarget.startsWith("./")' source/supabase/functions/push-notifications/index.ts
           grep -Fq 'sendPush(driver.user_id,"New delivery assigned"' source/supabase/functions/dispatch-operations/index.ts
           grep -Fq 'driver_en_route_pickup' source/supabase/functions/dispatch-operations/index.ts

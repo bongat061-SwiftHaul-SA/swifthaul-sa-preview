@@ -55,7 +55,7 @@ jobs:
           grep -Fq 'Read Customer Protection &amp; Handling Terms and Conditions' source/dist/customer/customer.html
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/public/booking-wizard.js
-          grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v1' source/dist/customer/customer.html
+          grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v2' source/dist/customer/customer.html
           node --check source/public/booking-wizard.js
           test -f source/dist/driver/index.html
           test -f source/dist/driver/terms.html

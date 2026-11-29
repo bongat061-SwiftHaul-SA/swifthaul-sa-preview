@@ -110,8 +110,8 @@ jobs:
           grep -Fq 'google-tracking-map-live-marker-20261129-v1' source/dist/company/index.html
           grep -Fq 'setDriverPosition' source/dist/public/google-tracking-map.js
           grep -Fq 'company-driver-dot' source/dist/company/operations.js
-          node --check source/apps/customer/public/customer.js
-          node --check source/apps/customer/public/live-location-view.js
+          node --check source/public/customer.js
+          node --check source/public/live-location-view.js
           grep -Fq 'customer-live-route-context-20261129-v1' source/dist/customer/customer.html
           grep -Fq 'pickupLat' source/dist/customer/customer.js
           grep -Fq 'booking-route-overview-line' source/dist/customer/live-location-view.js

@@ -421,6 +421,13 @@ jobs:
           grep -Fq "payment_confirmed === true" source/public/customer.js
           echo "CHECKPOINT: Paystack stale checkout recovery and duplicate-charge guard"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
+          grep -Fq 'case "delivery_completed"' source/supabase/functions/notification-dispatch/shared.ts
+          grep -Fq '"delivery_completed"' source/supabase/functions/notification-dispatch/index.ts
+          grep -Fq 'notifyCustomerMilestone("delivery_completed"' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'The recipient PIN was verified and delivery is complete.' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'notifyCustomerMilestone("driver_arrived_pickup"' source/supabase/functions/dispatch-operations/index.ts
+          grep -Fq 'notifyCustomerMilestone("driver_arrived_dropoff"' source/supabase/functions/dispatch-operations/index.ts
+          echo "CHECKPOINT: customer PIN-verified delivery confirmation via email, WhatsApp and web push; arrival alerts"
 
 
       - name: Verify mobile full-screen layout and navigation

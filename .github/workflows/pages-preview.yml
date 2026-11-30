@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.
 # Customer live tracking switched to Google Maps with road directions and a live driver marker.
 # Customer live tracking now includes saved pickup/drop-off context and a dashed route overview; no turn-by-turn claim.
 # Driver active trip layout refresh: map-first route and expandable secondary details.
@@ -413,6 +414,11 @@ jobs:
           grep -Fq 'awaiting_recipient_pin' source/supabase/functions/admin-financials/index.ts
           grep -Fq 'settlement-reconciliation-20261130-v1' source/dist/company/index.html
           echo "CHECKPOINT: Admin delivery settlement reconciliation"
+          node --check source/public/customer.js
+          grep -Fq "Never reuse a saved checkout access code" source/supabase/functions/paystack-payment-initialize/index.ts
+          grep -Fq "existing_paystack_payment_is_still_processing_do_not_start_another_payment" source/public/customer.js
+          grep -Fq "payment_confirmed === true" source/public/customer.js
+          echo "CHECKPOINT: Paystack stale checkout recovery and duplicate-charge guard"
           echo "CHECKPOINT: Customer and Company Admin delivery progress"
 
 

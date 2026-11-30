@@ -9,6 +9,7 @@ name: Publish isolated SwiftHaul staging preview
 # Customer live tracking gracefully reports GPS updates when map tiles or MapLibre are unavailable.
 # Booking push alerts: fix service-worker auth, notify assigned drivers and customer journey milestones.
 # Customer and Driver mobile viewport fit, safe areas and complete Help navigation.
+# Admin payout recovery: verify stuck Paystack transfers by reference without resubmitting.
 
 on:
   push:

@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).
 # Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.
 # Customer live tracking switched to Google Maps with road directions and a live driver marker.
 # Customer live tracking now includes saved pickup/drop-off context and a dashed route overview; no turn-by-turn claim.
@@ -443,6 +444,12 @@ jobs:
           grep -Fq 'left: 0 !important' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
           echo "CHECKPOINT: mobile viewport fit, contained More menus and complete Customer/Driver navigation"
+          node --check source/apps/driver/public/operations.js
+          grep -Fq 'Take a photo with your camera' source/dist/driver/operations.js
+          grep -Fq "setAttribute('capture', 'environment')" source/dist/driver/operations.js
+          grep -Fq 'Or choose an existing photo' source/dist/driver/operations.js
+          grep -Fq 'camera.files?.[0] || file.files?.[0]' source/dist/driver/operations.js
+          echo "CHECKPOINT: Driver POD camera capture and existing-photo upload"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -389,7 +389,7 @@ jobs:
           grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css || { echo "FAILED ASSERTION: grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css"; exit 1; }
           node --check source/public/customer-pages.js || { echo "FAILED ASSERTION: node --check source/public/customer-pages.js"; exit 1; }
           node --check source/apps/driver/public/operations.js || { echo "FAILED ASSERTION: node --check source/apps/driver/public/operations.js"; exit 1; }
-          grep -Fq 'makeWaitingButton(nextStep, \'Confirm pickup\'' source/apps/driver/public/operations.js || { echo "FAILED ASSERTION: disabled pickup action shown while payment pending"; exit 1; }
+          grep -Fq "makeWaitingButton(nextStep, 'Confirm pickup'" source/apps/driver/public/operations.js || { echo "FAILED ASSERTION: disabled pickup action shown while payment pending"; exit 1; }
           grep -Fq 'driver-pickup-wait-state-20261130-v1' source/dist/driver/index.html || { echo "FAILED ASSERTION: Driver pickup action cache marker"; exit 1; }
           grep -Fq 'Choose a booking' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: grep -Fq 'Choose a booking' source/dist/customer/customer-pages.js"; exit 1; }
           grep -Fq 'Choose delivery to track' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: grep -Fq 'Choose delivery to track' source/dist/customer/customer-pages.js"; exit 1; }

@@ -281,7 +281,7 @@ jobs:
           grep -Fq "I've arrived at drop-off" source/dist/driver/operations.js
           grep -Fq "action: 'arrive_dropoff'" source/dist/driver/operations.js
           grep -Fq 'delivery-checkpoint-saved' source/dist/driver/app.css
-          grep -Fq 'operations.js?v=driver-pickup-wait-state-20261130-v1' source/dist/driver/index.html
+          grep -Fq 'operations.js?v=driver-pod-camera-20261130-v1' source/dist/driver/index.html
           grep -Fq 'driver-next-step' source/dist/driver/operations.js
           grep -Fq 'YOUR NEXT STEP' source/dist/driver/operations.js
           grep -Fq 'driver-next-step button' source/dist/driver/app.css

@@ -247,7 +247,9 @@ jobs:
           node --check source/apps/company/public/cash-reconciliation.js
           node --check source/apps/company/public/payouts.js
           node --check source/apps/driver/public/payouts.js
-          grep -Fq 'driver-payout-confirmation-20261129-v1' source/dist/company/index.html
+          grep -Fq 'driver-payout-reconcile-20261130-v1' source/dist/company/index.html
+          grep -Fq 'Check Paystack status' source/dist/company/payouts.js
+          grep -Fq 'action: \\\"verify\\\"' source/dist/company/payouts.js
           grep -Fq 'driver-payout-history-20261129-v1' source/dist/driver/index.html
           grep -Fq 'Paystack reports success. Waiting for the signed webhook' source/dist/company/payouts.js
           grep -Fq 'Paystack transfer: ' source/dist/driver/payouts.js

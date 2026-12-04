@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Wallet diagnostics: expose the server's specific summary failure code in the customer preview.
 # Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).
 # Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.
 # Customer live tracking switched to Google Maps with road directions and a live driver marker.

@@ -394,7 +394,7 @@ jobs:
           grep -Fq 'SwiftHaulCustomerSupport.open()' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: Customer AI support click handler missing"; exit 1; }
           grep -Fq 'SwiftHaulCustomerSupport = { open: openSupport, close: closeSupport }' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Zendesk support controller missing"; exit 1; }
           grep -Fq 'customer-ai-support-menu-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer AI support cache marker missing"; exit 1; }
-          grep -Fq 'customer-wallet-referral-session-recovery-20261204-v3' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet referral session recovery cache marker missing"; exit 1; }
+          grep -Fq 'customer-wallet-bearer-token-fix-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet referral session recovery cache marker missing"; exit 1; }
           grep -Fq 'id="wallet-content"' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet content container missing"; exit 1; } || { echo "FAILED ASSERTION: Customer wallet redesign cache marker missing"; exit 1; }
           grep -Fq 'wallet-referral-card' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet referral card missing"; exit 1; }
           grep -Fq 'share-referral' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer referral share action missing"; exit 1; }
@@ -402,6 +402,8 @@ jobs:
           grep -Fq 'navigator.share' source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer referral share handler missing"; exit 1; }
           grep -Fq 'Keep the complete wallet layout visible' source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer wallet loading visibility fix missing"; exit 1; }
           grep -Fq 'Recover if authentication completed before this deferred wallet script' source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer wallet session recovery missing"; exit 1; }
+          grep -Fq "client.auth.getSession()" source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer wallet authenticated session lookup missing"; exit 1; }
+          grep -Fq "Authorization:'Bearer '+accessToken" source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer wallet bearer token header missing"; exit 1; }
           node --check source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer wallet JavaScript syntax invalid"; exit 1; }
           grep -Fq "new URL('customer.html',location.href)" source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer referral link does not target signup"; exit 1; }
           grep -Fq 'user.user_metadata?.referral_code' source/supabase/functions/wallet-operations/index.ts || { echo "FAILED ASSERTION: Wallet referral signup metadata mapping missing"; exit 1; }
@@ -579,3 +581,5 @@ jobs:
 # Customer AI popup includes a direct WhatsApp human-support handover link.
 # Rebuild Customer referral attribution and signup-link correction from staging source.
 # Publish refreshed Customer wallet referral display and session recovery fix from staging source.
+
+# Rebuild preview from latest staging source including the explicit Customer wallet Bearer token fix.

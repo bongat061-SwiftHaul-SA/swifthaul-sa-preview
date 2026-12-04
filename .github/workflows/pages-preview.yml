@@ -63,17 +63,17 @@ jobs:
           const fs = require('fs');
           const key = process.env.GOOGLE_MAPS_API_KEY;
           if (!key) throw new Error('Missing GOOGLE_MAPS_API_KEY repository secret');
-          if (/[\\s<>]/.test(key)) throw new Error('GOOGLE_MAPS_API_KEY contains unexpected whitespace or markup');
+          if (/[\s<>]/.test(key)) throw new Error('GOOGLE_MAPS_API_KEY contains unexpected whitespace or markup');
           const targets = [
             'source/dist/public/google-maps-config.js',
             'source/dist/customer/google-maps-config.js'
           ];
           for (const path of targets) {
-            const lines = fs.readFileSync(path, 'utf8').split('\\n');
+            const lines = fs.readFileSync(path, 'utf8').split('\n');
             const index = lines.findIndex(line => line.trim().startsWith('window.SWIFTHAUL_GOOGLE_MAPS_API_KEY'));
             if (index < 0) throw new Error('Google Maps key assignment not found in ' + path);
             lines[index] = 'window.SWIFTHAUL_GOOGLE_MAPS_API_KEY = ' + JSON.stringify(key) + ';';
-            fs.writeFileSync(path, lines.join('\\n'));
+            fs.writeFileSync(path, lines.join('\n'));
           }
           NODE
 

@@ -555,3 +555,5 @@ jobs:
 # Rebuild after app header CSS cache refresh
 
 # Rebuild staging preview with Admin delivery settlement reconciliation metrics, source commits 9c6fcef27ded4f1a1ffe7c3487160a897c6c7ef6 and a49d83590bfcf9c866a5b7ae3a9033ce8c1a6d63.
+
+# Zendesk Customer-only widget preview rebuild trigger; no live-site deployment.

@@ -393,6 +393,9 @@ jobs:
           grep -Fq 'SwiftHaulCustomerSupport.open()' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: Customer AI support click handler missing"; exit 1; }
           grep -Fq 'SwiftHaulCustomerSupport = { open: openSupport, close: closeSupport }' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Zendesk support controller missing"; exit 1; }
           grep -Fq 'customer-ai-support-menu-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer AI support cache marker missing"; exit 1; }
+          grep -Fq 'customer-referral-link-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer referral link cache marker missing"; exit 1; }
+          grep -Fq "new URL('customer.html',location.href)" source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer referral link does not target signup"; exit 1; }
+          grep -Fq 'user.user_metadata?.referral_code' source/supabase/functions/wallet-operations/index.ts || { echo "FAILED ASSERTION: Wallet referral signup metadata mapping missing"; exit 1; }
           grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css || { echo "FAILED ASSERTION: grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css"; exit 1; }
           node --check source/public/customer-pages.js || { echo "FAILED ASSERTION: node --check source/public/customer-pages.js"; exit 1; }
           node --check source/apps/driver/public/operations.js || { echo "FAILED ASSERTION: node --check source/apps/driver/public/operations.js"; exit 1; }

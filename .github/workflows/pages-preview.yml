@@ -393,7 +393,8 @@ jobs:
           grep -Fq 'SwiftHaulCustomerSupport.open()' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: Customer AI support click handler missing"; exit 1; }
           grep -Fq 'SwiftHaulCustomerSupport = { open: openSupport, close: closeSupport }' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Zendesk support controller missing"; exit 1; }
           grep -Fq 'customer-ai-support-menu-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer AI support cache marker missing"; exit 1; }
-          grep -Fq 'customer-wallet-loading-fix-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet redesign cache marker missing"; exit 1; }
+          grep -Fq 'customer-wallet-layout-visible-20261204-v2' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet layout cache marker missing"; exit 1; }
+          grep -Fq 'id="wallet-content"' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet content container missing"; exit 1; } || { echo "FAILED ASSERTION: Customer wallet redesign cache marker missing"; exit 1; }
           grep -Fq 'wallet-referral-card' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet referral card missing"; exit 1; }
           grep -Fq 'share-referral' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer referral share action missing"; exit 1; }
           grep -Fq 'wallet-balance-cards' source/dist/customer/customer-graphite-silver.css || { echo "FAILED ASSERTION: Customer wallet styles missing"; exit 1; }

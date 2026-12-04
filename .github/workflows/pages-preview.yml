@@ -133,7 +133,7 @@ jobs:
           grep -Fq 'administrator_access_required' source/supabase/functions/customer-directory-admin/index.ts
           node --check source/apps/company/public/operations.js
           node --check source/public/google-tracking-map.js
-          grep -Fq 'google-tracking-map-live-marker-20261129-v1' source/dist/company/index.html
+          grep -Fq 'shared-google-loader-20261204-v1' source/dist/company/index.html
           grep -Fq 'setDriverPosition' source/dist/public/google-tracking-map.js
           grep -Fq 'company-driver-dot' source/dist/company/operations.js
           node --check source/public/customer.js

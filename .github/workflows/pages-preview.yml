@@ -559,3 +559,4 @@ jobs:
 # Zendesk Customer-only widget preview rebuild trigger; no live-site deployment.
 
 # Customer-only Zendesk compact embedded popup and More-menu launcher rebuild.
+# Customer AI popup includes a direct WhatsApp human-support handover link.

@@ -583,3 +583,5 @@ jobs:
 # Publish refreshed Customer wallet referral display and session recovery fix from staging source.
 
 # Rebuild preview from latest staging source including the explicit Customer wallet Bearer token fix.
+
+# Rebuild isolated staging preview with the shared Google Maps loader and Customer, Driver, and Company map updates (source commit b859b737a57ed204b1b4e7179cb58b1b7b19543e).

@@ -568,3 +568,4 @@ jobs:
 
 # Customer-only Zendesk compact embedded popup and More-menu launcher rebuild.
 # Customer AI popup includes a direct WhatsApp human-support handover link.
+# Rebuild Customer referral attribution and signup-link correction from staging source.

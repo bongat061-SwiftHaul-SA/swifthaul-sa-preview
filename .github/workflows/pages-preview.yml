@@ -393,7 +393,11 @@ jobs:
           grep -Fq 'SwiftHaulCustomerSupport.open()' source/dist/customer/customer-pages.js || { echo "FAILED ASSERTION: Customer AI support click handler missing"; exit 1; }
           grep -Fq 'SwiftHaulCustomerSupport = { open: openSupport, close: closeSupport }' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Zendesk support controller missing"; exit 1; }
           grep -Fq 'customer-ai-support-menu-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer AI support cache marker missing"; exit 1; }
-          grep -Fq 'customer-referral-link-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer referral link cache marker missing"; exit 1; }
+          grep -Fq 'customer-wallet-redesign-20261204-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet redesign cache marker missing"; exit 1; }
+          grep -Fq 'wallet-referral-card' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer wallet referral card missing"; exit 1; }
+          grep -Fq 'share-referral' source/dist/customer/customer.html || { echo "FAILED ASSERTION: Customer referral share action missing"; exit 1; }
+          grep -Fq 'wallet-balance-cards' source/dist/customer/customer-graphite-silver.css || { echo "FAILED ASSERTION: Customer wallet styles missing"; exit 1; }
+          grep -Fq 'navigator.share' source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer referral share handler missing"; exit 1; }
           grep -Fq "new URL('customer.html',location.href)" source/dist/customer/wallet.js || { echo "FAILED ASSERTION: Customer referral link does not target signup"; exit 1; }
           grep -Fq 'user.user_metadata?.referral_code' source/supabase/functions/wallet-operations/index.ts || { echo "FAILED ASSERTION: Wallet referral signup metadata mapping missing"; exit 1; }
           grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css || { echo "FAILED ASSERTION: grep -Fq 'repeat(5,minmax(0,1fr))' source/dist/customer/customer-dashboard.css"; exit 1; }
@@ -569,3 +573,4 @@ jobs:
 # Customer-only Zendesk compact embedded popup and More-menu launcher rebuild.
 # Customer AI popup includes a direct WhatsApp human-support handover link.
 # Rebuild Customer referral attribution and signup-link correction from staging source.
+# Publish refreshed Customer wallet and referral sharing UI from staging source.

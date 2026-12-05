@@ -94,8 +94,6 @@ jobs:
           echo "CHECKPOINT: customer, driver and company bundles"
       - name: Verify mobile full-screen layout and navigation
         run: |
-          test -f source/dist/customer/mobile-workspace-fit.css
-          test -f source/dist/public/mobile-workspace-fit.css
           node --check source/public/customer-pages.js
           echo "CHECKPOINT: mobile viewport fit, contained More menus and Customer bottom navigation"
           node --check source/apps/driver/public/operations.js

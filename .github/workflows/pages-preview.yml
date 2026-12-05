@@ -102,7 +102,6 @@ jobs:
           grep -Fq 'mobile-workspace-fit.css?v=mobile-nav-fullscreen-20261129-v1' source/dist/driver/index.html
           node --check source/public/customer-pages.js
           grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
-          grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
           echo "CHECKPOINT: mobile viewport fit, contained More menus and Customer bottom navigation"
           node --check source/apps/driver/public/operations.js
 

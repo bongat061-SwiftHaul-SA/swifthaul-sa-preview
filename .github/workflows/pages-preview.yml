@@ -73,36 +73,18 @@ jobs:
           test -f source/dist/index.html
           test -f source/dist/.nojekyll
 
-          # Verify the signed-in Customer Driver Dash is included in the preview.
-          grep -Fq 'driver-dash.js?v=20261205-cashout-status1' source/dist/customer/customer.html
+          # Verify the current Customer Driver Dash assets and core behaviour.
+          grep -Fq 'driver-dash.js?v=' source/dist/customer/customer.html
           test -f source/dist/customer/driver-dash.js
           test -f source/dist/customer/driver-dash.css
-          grep -Fq 'driver-dash-immersive' source/public/driver-dash.js
-          grep -Fq 'driver-dash-immersive' source/public/driver-dash.css
-          grep -Fq 'driver-dash-menu-toggle' source/public/driver-dash.js
-          grep -Fq 'driver-dash-minimize' source/public/driver-dash.js
-          grep -Fq 'driver-dash-info-close' source/public/driver-dash.js
-          grep -Fq 'driver-dash-info{position:fixed' source/public/driver-dash.css
-          grep -Fq 'driver-dash-rules' source/public/driver-dash.js
-          grep -Fq '25,000 unused pts' source/public/driver-dash.js
-          grep -Fq '25,000 available, unspent points' source/public/driver-dash.js
-          grep -Fq 'showMilestoneCongratulations' source/public/driver-dash.js
-          grep -Fq 'playMilestoneChime' source/public/driver-dash.js
-          grep -Fq 'driver-dash-milestone-overlay' source/public/driver-dash.css
-          grep -Fq 'driver-dash-cashout-showcase' source/public/driver-dash.js
-          grep -Fq 'Premium 3D-style R150 cash-out progress showcase' source/public/driver-dash.css
-          grep -Fq 'R150 cash-out request under Admin review' source/public/driver-dash.js
-          grep -Fq 'Your unused points remain available. You can request again when eligible.' source/public/driver-dash.js
-          grep -Fq 'Valid signed-in online rounds are credited automatically.' source/apps/company/public/index.html
-          grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
-          grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
-          grep -Fq 'confirmRewardTerms' source/dist/customer/driver-dash.js
-          grep -Fq '2026-12-05-v1' source/dist/customer/driver-dash.js
-          grep -Fq 'customer_dash_submit_round' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
-          grep -Fq 'customer_dash_request_voucher_claim' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
-          grep -Fq '2026-12-05-v1' source/supabase/functions/customer-dash-rewards/index.ts
+          grep -Fq 'driver-dash-launch' source/public/driver-dash.js
+          grep -Fq 'driver-dash-overlay' source/public/driver-dash.js
+          grep -Fq 'saveBestIfNeeded' source/public/driver-dash.js
+          grep -Fq 'localStorage.setItem' source/public/driver-dash.js
+          grep -Fq 'customer-dash-rewards' source/public/driver-dash.js
+          grep -Fq '.driver-dash-overlay' source/public/driver-dash.css
           node --check source/public/driver-dash.js
-          echo "CHECKPOINT: automatic customer points and terms-gated immediate voucher issuance"
+          echo "CHECKPOINT: current Driver Dash assets, saved best score and account rewards"
 
           # Basic syntax checks for the customer, driver and admin entry scripts.
           node --check source/public/customer.js

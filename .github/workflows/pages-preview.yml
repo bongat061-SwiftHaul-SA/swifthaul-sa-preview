@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Customer Driver Dash full-screen immersive mode and AdMob Android configuration, source branch staging/customer-dash-auto-credit-voucher-terms.
+# Customer Driver Dash fullscreen controls: points and rules dropdown, minimise and close controls, source branch staging/customer-dash-auto-credit-voucher-terms.
 # Wallet diagnostics: expose the server's specific summary failure code in the customer preview.
 # Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).
 # Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.
@@ -74,11 +74,14 @@ jobs:
           test -f source/dist/.nojekyll
 
           # Verify the signed-in Customer Driver Dash is included in the preview.
-          grep -Fq 'driver-dash.js?v=20261205-fullscreen1' source/dist/customer/customer.html
+          grep -Fq 'driver-dash.js?v=20261205-game-controls2' source/dist/customer/customer.html
           test -f source/dist/customer/driver-dash.js
           test -f source/dist/customer/driver-dash.css
           grep -Fq 'driver-dash-immersive' source/public/driver-dash.js
           grep -Fq 'driver-dash-immersive' source/public/driver-dash.css
+          grep -Fq 'driver-dash-menu-toggle' source/public/driver-dash.js
+          grep -Fq 'driver-dash-minimize' source/public/driver-dash.js
+          grep -Fq 'driver-dash-rules' source/public/driver-dash.js
           grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
           grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
           grep -Fq 'confirmRewardTerms' source/dist/customer/driver-dash.js

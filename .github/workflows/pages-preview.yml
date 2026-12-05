@@ -66,7 +66,7 @@ jobs:
           trap 'echo "FAILED at line ${LINENO}: ${BASH_COMMAND}"' ERR
           test -f source/dist/customer/customer.html
           test -f source/dist/customer/terms.html
-          grep -Fq 'Read Customer Protection &amp; Handling Terms and Conditions' source/dist/customer/customer.html
+          grep -Fq 'customer-terms-acknowledgement' source/dist/customer/customer.html
           grep -Fq 'href="terms.html#goods-in-transit"' source/dist/customer/customer.html
           grep -Fq "termsLink.href='terms.html#goods-in-transit'" source/public/booking-wizard.js
           grep -Fq 'booking-wizard.js?v=customer-booking-refresh-20261129-v2' source/dist/customer/customer.html

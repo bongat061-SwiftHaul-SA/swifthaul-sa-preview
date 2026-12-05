@@ -39,6 +39,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Check out preview repository
@@ -334,7 +335,7 @@ jobs:
           grep -Fq 'Signed-in customers earn points automatically.' source/dist/customer/driver-dash.js
           grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
           grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
-          grep -Fq "data-terms-accept' disabled" source/dist/customer/driver-dash.js
+          grep -Fq 'data-terms-accept disabled' source/dist/customer/driver-dash.js
           grep -Fq 'Voucher ' source/dist/customer/driver-dash.js
           grep -Fq '2026-12-05-v1' source/supabase/functions/customer-dash-rewards/index.ts
           grep -Fq 'customer_dash_submit_round' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql

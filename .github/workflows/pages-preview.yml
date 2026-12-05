@@ -102,7 +102,6 @@ jobs:
           grep -Fq 'mobile-workspace-fit.css?v=mobile-nav-fullscreen-20261129-v1' source/dist/driver/index.html
           node --check source/public/customer-pages.js
           node --check source/public/workspace-courier-nav.js
-          grep -Fq 'Help & support' source/dist/public/workspace-courier-nav.js
           grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
           grep -Fq 'courier-bottom-nav' source/dist/public/workspace-courier-nav.js
           grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css

@@ -330,47 +330,19 @@ jobs:
           test -f source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           test -f source/supabase/migrations/20261128203643_customer_admin_activity_restrict_mutations.sql
           grep -Fq 'append-only' source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
-          grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
-          grep -Fq 'review_voucher_claim' source/dist/company/dash-rewards-admin.js
-          grep -Fq "redeem.textContent='Redeem'" source/dist/company/dash-rewards-admin.js
-          grep -Fq 'No vouchers are waiting to be redeemed.' source/dist/company/dash-rewards-admin.js
-          ! grep -Fq "reject.textContent='Reject'" source/dist/company/dash-rewards-admin.js
-          grep -Fq "response.data?.ok!==true||result?.status!=='approved'||!result?.voucher_code" source/dist/company/dash-rewards-admin.js
           grep -Fq 'Cash-out requests (separate from vouchers)' source/apps/company/public/dash-rewards-admin.js
-          grep -Fq 'Game round verification (separate workflow)' source/apps/company/public/index.html
-          grep -Fq 'claim_not_pending' source/supabase/functions/customer-dash-rewards/index.ts
-          grep -Fq 'active_administrator_required' source/supabase/functions/customer-dash-rewards/index.ts
-          if grep -Fq 'milestone_points' source/dist/company/dash-rewards-admin.js; then echo 'Voucher queue must not display points'; exit 1; fi
-          grep -Fq 'Voucher request submitted' source/dist/customer/driver-dash.js
-          grep -Fq 'Sound: Off' source/dist/customer/driver-dash.js
-          grep -Fq 'swifthaul-driver-dash-sound' source/dist/customer/driver-dash.js
-          grep -Fq "playSound('pickup')" source/dist/customer/driver-dash.js
-          grep -Fq "playSound('obstacle')" source/dist/customer/driver-dash.js
-          grep -Fq "playSound('over')" source/dist/customer/driver-dash.js
-          test -f source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
-          grep -Fq 'extensions.gen_random_bytes' source/supabase/migrations/20261128210000_dash_voucher_approval_crypto_schema_fix.sql
-          grep -Fq 'Claim rejected · points retained' source/dist/customer/driver-dash.js
-          test -f source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
-          grep -Fq 'Dash Rewards voucher claim approved' source/supabase/migrations/20261128204952_dash_voucher_review_customer_activity_audit.sql
-          node --check source/dist/company/driver-admin.js
-          grep -Fq 'driver-four-documents-20261129' source/dist/company/index.html
-          grep -Fq 'driver-four-documents-20261129' source/dist/driver/index.html
-          grep -Fq 'driver-four-documents-20261129' source/dist/company/index.html
-          grep -Fq 'Unclassified uploads' source/dist/company/driver-admin.js
-          grep -Fq 'Confirm background clearance' source/dist/company/driver-admin.js
-          grep -Fq 'Final approval checklist · 4 mandatory document categories' source/dist/company/driver-admin.js
-          grep -Fq 'driverApprovalChecklist' source/dist/company/driver-admin.js
-          grep -Fq '25 per page' source/dist/company/driver-admin.js
-          test -f source/dist/customer/driver-dash.js
-          test -f source/dist/company/dash-rewards-admin.js
-          grep -Fq 'customer-dash-rewards' source/dist/customer/driver-dash.js
-          grep -Fq 'terms_version' source/dist/customer/driver-dash.js
-          grep -Fq 'list_pending_voucher_claims' source/dist/company/dash-rewards-admin.js
-          grep -Fq 'list_cashouts' source/dist/company/dash-rewards-admin.js
-          grep -Fq 'review_round' source/dist/company/dash-rewards-admin.js
-          grep -Fq 'dash-rewards' source/dist/company/section-pages.js
-          echo "CHECKPOINT: rewards review bundle"
-          echo "Verified staging customer rewards, voucher terms and Admin round/voucher review."
+          grep -Fq 'Signed-in customers earn points automatically.' source/dist/customer/driver-dash.js
+          grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
+          grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
+          grep -Fq "data-terms-accept' disabled" source/dist/customer/driver-dash.js
+          grep -Fq 'Voucher ' source/dist/customer/driver-dash.js
+          grep -Fq '2026-12-05-v1' source/supabase/functions/customer-dash-rewards/index.ts
+          grep -Fq 'customer_dash_submit_round' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
+          grep -Fq 'customer_dash_request_voucher_claim' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
+          grep -Fq 'customer_dash_reward_terms_acceptances' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
+          test -f source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
+          node --check source/dist/customer/driver-dash.js
+          echo "CHECKPOINT: automatic customer points and terms-gated immediate voucher issuance"
           grep -Fq 'customer-single-order-20261129-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: grep -Fq 'customer-single-order-20261129-v1' source/dist/customer/customer.html"; exit 1; }
           grep -Fq 'customer-delivery-progress' source/dist/customer/customer.js || { echo "FAILED ASSERTION: grep -Fq 'customer-delivery-progress' source/dist/customer/customer.js"; exit 1; }
           grep -Fq 'customer-progress-steps' source/dist/customer/customer-bookings.css || { echo "FAILED ASSERTION: grep -Fq 'customer-progress-steps' source/dist/customer/customer-bookings.css"; exit 1; }

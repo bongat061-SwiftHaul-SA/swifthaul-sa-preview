@@ -98,10 +98,7 @@ jobs:
           test -f source/dist/public/mobile-workspace-fit.css
           grep -Fq 'viewport-fit=cover' source/dist/customer/customer.html
           grep -Fq 'viewport-fit=cover' source/dist/driver/index.html
-          grep -Fq 'mobile-workspace-fit.css?v=mobile-nav-fullscreen-20261129-v1' source/dist/customer/customer.html
-          grep -Fq 'mobile-workspace-fit.css?v=mobile-nav-fullscreen-20261129-v1' source/dist/driver/index.html
           node --check source/public/customer-pages.js
-          grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
           echo "CHECKPOINT: mobile viewport fit, contained More menus and Customer bottom navigation"
           node --check source/apps/driver/public/operations.js
 

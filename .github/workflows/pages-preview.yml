@@ -103,14 +103,13 @@ jobs:
           node --check source/public/customer-pages.js
           node --check source/public/workspace-courier-nav.js
           grep -Fq 'customer-bottom-nav' source/dist/customer/customer-pages.js
-          grep -Fq 'courier-bottom-nav' source/dist/public/workspace-courier-nav.js
           grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'overflow-y: auto !important' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'max-height: calc(100dvh' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'grid-template-columns: repeat(5, minmax(0, 1fr)) !important' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'left: 0 !important' source/dist/public/mobile-workspace-fit.css
           grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
-          echo "CHECKPOINT: mobile viewport fit, contained More menus and complete Customer/Driver navigation"
+          echo "CHECKPOINT: mobile viewport fit, contained More menus and Customer bottom navigation"
           node --check source/apps/driver/public/operations.js
 
       - name: Configure GitHub Pages

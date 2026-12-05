@@ -74,7 +74,7 @@ jobs:
           test -f source/dist/.nojekyll
 
           # Verify the signed-in Customer Driver Dash is included in the preview.
-          grep -Fq 'driver-dash.js?v=20261205-cashout-showcase1' source/dist/customer/customer.html
+          grep -Fq 'driver-dash.js?v=20261205-cashout-status1' source/dist/customer/customer.html
           test -f source/dist/customer/driver-dash.js
           test -f source/dist/customer/driver-dash.css
           grep -Fq 'driver-dash-immersive' source/public/driver-dash.js
@@ -91,6 +91,9 @@ jobs:
           grep -Fq 'driver-dash-milestone-overlay' source/public/driver-dash.css
           grep -Fq 'driver-dash-cashout-showcase' source/public/driver-dash.js
           grep -Fq 'Premium 3D-style R150 cash-out progress showcase' source/public/driver-dash.css
+          grep -Fq 'R150 cash-out request under Admin review' source/public/driver-dash.js
+          grep -Fq 'Your unused points remain available. You can request again when eligible.' source/public/driver-dash.js
+          grep -Fq 'Valid signed-in online rounds are credited automatically.' source/apps/company/public/index.html
           grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
           grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
           grep -Fq 'confirmRewardTerms' source/dist/customer/driver-dash.js

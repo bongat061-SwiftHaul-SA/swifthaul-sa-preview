@@ -208,3 +208,4 @@ jobs:
 # Rebuild isolated staging preview with the shared Google Maps loader and Customer, Driver, and Company map updates (source commit b859b737a57ed204b1b4e7179cb58b1b7b19543e).
 
 # Trigger isolated browser preview using staging/customer-dash-auto-credit-voucher-terms.
+# Rebuild staging preview with the Customer Dash Rewards daily rewarded-ad counter visible in browser and Android builds.

@@ -99,8 +99,8 @@ jobs:
           grep -Fq 'location.reload()' source/dist/public/track-page.js
           node --input-type=module --check < source/public/track-page.js
           node --check source/public/driver-dash.js
-          grep -Fq 'data-dash-notice-minimise' source/dist/customer/driver-dash.js
-          grep -Fq 'swifthaul:customer-message' source/dist/customer/driver-dash.js
+          grep -Fq 'data-dash-notice-minimise' source/public/driver-dash.js
+          grep -Fq 'swifthaul:customer-message' source/public/driver-dash.js
           grep -Fq 'booking_approved' source/dist/customer/customer.js
           grep -Fq 'voucher_invalid_already_used_or_not_redeemed' source/public/customer.js
           grep -Fq 'This Dash Rewards voucher has already been used or is no longer available.' source/public/customer.js
@@ -332,17 +332,17 @@ jobs:
           test -f source/supabase/migrations/20261128203643_customer_admin_activity_restrict_mutations.sql
           grep -Fq 'append-only' source/supabase/migrations/20261128203509_customer_admin_activity_audit.sql
           grep -Fq 'Cash-out requests (separate from vouchers)' source/apps/company/public/dash-rewards-admin.js
-          grep -Fq 'Signed-in customers earn points automatically.' source/dist/customer/driver-dash.js
-          grep -Fq 'Accept & issue voucher' source/dist/customer/driver-dash.js
-          grep -Fq 'I have read and agree to the Terms and Conditions above.' source/dist/customer/driver-dash.js
-          grep -Fq 'data-terms-accept disabled' source/dist/customer/driver-dash.js
-          grep -Fq 'Voucher ' source/dist/customer/driver-dash.js
+          grep -Fq 'Signed-in customers earn points automatically.' source/public/driver-dash.js
+          grep -Fq 'Accept & issue voucher' source/public/driver-dash.js
+          grep -Fq 'I have read and agree to the Terms and Conditions above.' source/public/driver-dash.js
+          grep -Fq 'data-terms-accept disabled' source/public/driver-dash.js
+          grep -Fq 'Voucher ' source/public/driver-dash.js
           grep -Fq '2026-12-05-v1' source/supabase/functions/customer-dash-rewards/index.ts
           grep -Fq 'customer_dash_submit_round' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
           grep -Fq 'customer_dash_request_voucher_claim' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
           grep -Fq 'customer_dash_reward_terms_acceptances' source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
           test -f source/supabase/migrations/20261205000100_customer_dash_auto_credit_voucher_terms.sql
-          node --check source/dist/customer/driver-dash.js
+          node --check source/public/driver-dash.js
           echo "CHECKPOINT: automatic customer points and terms-gated immediate voucher issuance"
           grep -Fq 'customer-single-order-20261129-v1' source/dist/customer/customer.html || { echo "FAILED ASSERTION: grep -Fq 'customer-single-order-20261129-v1' source/dist/customer/customer.html"; exit 1; }
           grep -Fq 'customer-delivery-progress' source/dist/customer/customer.js || { echo "FAILED ASSERTION: grep -Fq 'customer-delivery-progress' source/dist/customer/customer.js"; exit 1; }

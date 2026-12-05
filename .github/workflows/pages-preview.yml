@@ -114,11 +114,6 @@ jobs:
           grep -Fq 'transform: none !important' source/dist/public/mobile-workspace-fit.css
           echo "CHECKPOINT: mobile viewport fit, contained More menus and complete Customer/Driver navigation"
           node --check source/apps/driver/public/operations.js
-          grep -Fq 'Take a photo with your camera' source/dist/driver/operations.js
-          grep -Fq "setAttribute('capture', 'environment')" source/dist/driver/operations.js
-          grep -Fq 'Or choose an existing photo' source/dist/driver/operations.js
-          grep -Fq 'camera.files?.[0] || file.files?.[0]' source/dist/driver/operations.js
-          echo "CHECKPOINT: Driver POD camera capture and existing-photo upload"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

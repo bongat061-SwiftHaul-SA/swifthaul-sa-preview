@@ -220,3 +220,5 @@ jobs:
 
 # Trigger isolated browser preview using staging/customer-dash-auto-credit-voucher-terms.
 # Rebuild staging preview with the Customer Dash Rewards daily rewarded-ad counter visible in browser and Android builds.
+
+# Rebuild staging preview after moving alerts into Account and refreshing Company Admin customer/legal assets.

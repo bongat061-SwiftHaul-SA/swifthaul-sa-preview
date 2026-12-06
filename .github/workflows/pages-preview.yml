@@ -232,3 +232,5 @@ jobs:
 # Publish Customer vehicle selection cache-bust and visible silver-blue checked-card styling, source branch staging/driver-dash-stages-boosts, 2026-12-07.
 
 # Rebuild isolated staging preview with the two verified AdMob rewarded placements and ten-second Dash Rewards count-up (source PR #93, commit 1bf0483941df0b0c87c350457821e3fc27bd901c).
+
+# Customer Google Places API initialisation and fallback repair, source commit 22052617596c571935ad795650bb82ee1c424b32 (2026-12-07).

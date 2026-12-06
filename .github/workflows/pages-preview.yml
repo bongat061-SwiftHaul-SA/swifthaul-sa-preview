@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Staging retest build: include Driver domain-to-staging Supabase routing for Google signup verification; isolated GitHub Pages only.
+# Staging retest build: Customer and Driver Google/passkey sign-in paused; email/password retained; isolated GitHub Pages only.
 # Wallet diagnostics: expose the server's specific summary failure code in the customer preview.
 # Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).
 # Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.

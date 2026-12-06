@@ -94,7 +94,15 @@ jobs:
           node --check source/public/booking-wizard.js
           node --check source/apps/driver/public/operations.js
           node --check source/apps/company/public/operations.js
-          echo "CHECKPOINT: customer, driver and company bundles"
+          node --check source/public/push-notifications.js
+          node --check source/apps/company/public/push-notifications.js
+          node --check source/apps/company/public/customer-directory-admin.js
+          node --check source/apps/company/public/section-pages.js
+          grep -Fq 'account-notifications-20261206-v1' source/dist/customer/customer.html
+          grep -Fq 'account-notifications-20261206-v1' source/dist/driver/index.html
+          grep -Fq 'company-account-notifications-20261206-v2' source/dist/company/index.html
+          grep -Fq 'legal-register' source/dist/company/section-pages.js
+          echo "CHECKPOINT: customer, driver and company bundles, account alerts, Customer Directory and Legal Register"
       - name: Verify mobile full-screen layout and navigation
         run: |
           node --check source/public/customer-pages.js

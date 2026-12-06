@@ -228,3 +228,5 @@ jobs:
 # Rebuild customer booking after vehicle image fit, quote-calculator hardening, Dash Rewards voucher preview and referral pop-ups.
 
 # Customer vehicle selection JS cache refresh for silver-blue selected-card state, source commit db876ce4054b253b84dee4f48610563080df6afb.
+
+# Publish Customer vehicle selection cache-bust and visible silver-blue checked-card styling, source branch staging/driver-dash-stages-boosts, 2026-12-07.

@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Customer Driver Dash fullscreen controls: points and rules dropdown, minimise and close controls, source branch staging/customer-dash-auto-credit-voucher-terms.
+# Refresh isolated staging build for Google/passkey auth modules and Customer Dash Rewards cache-busted assets, source branch staging/restore-customer-driver-google-passkey-20261206.
 # Wallet diagnostics: expose the server's specific summary failure code in the customer preview.
 # Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).
 # Customer checkout recovery: verify stale references before issuing a fresh sandbox checkout.

@@ -21,6 +21,7 @@ name: Publish isolated SwiftHaul staging preview
 # Recovery build: restore Customer AI support, updated booking/payment workflow, and Company Admin directory/legal modules while retaining Driver Dash rewards.
 # Asset-integrity gate: validate every local HTML asset reference in all three bundles.
 # Shared silver theme is supplied to Customer, Driver and Company Admin by prepare-sites.
+# Root 404 is published once at the site root, not duplicated in shared assets.
 
 on:
   push:

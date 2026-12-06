@@ -129,7 +129,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Publish Customer booking navy/silver-blue selection and form styling from the active source branch staging/driver-dash-stages-boosts (CSS-only; preserve current app and booking logic).
+# Publish Customer booking card state and navy/silver-blue visual refresh from active source branch staging/driver-dash-stages-boosts.
 # Customer delivery progress timeline build 2026-11-29.
 # Rebuild staging preview with Admin dispatch eligibility and visible assignment feedback fix.
 

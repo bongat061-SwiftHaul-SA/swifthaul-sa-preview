@@ -59,6 +59,10 @@ jobs:
       # Do not overwrite it from a repository secret: that caused all three maps to
       # receive a potentially different/restricted key during preview deployment.
 
+      - name: Verify every local HTML asset reference
+        working-directory: source
+        run: node scripts/verify-pages-assets.cjs
+
       - name: Verify platform entry points and Dash Rewards integration
         run: |
           set -Eeuo pipefail

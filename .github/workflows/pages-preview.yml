@@ -224,3 +224,5 @@ jobs:
 # Refresh Customer WhatsApp dispatch summary with the selected Paystack/cash preference.
 
 # Rebuild staging preview after moving alerts into Account and refreshing Company Admin customer/legal assets.
+
+# Rebuild customer booking after vehicle image fit, quote-calculator hardening, Dash Rewards voucher preview and referral pop-ups.

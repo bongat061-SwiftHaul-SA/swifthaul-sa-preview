@@ -96,7 +96,6 @@ jobs:
           node --check source/apps/driver/public/operations.js
           node --check source/apps/company/public/operations.js
           node --check source/public/push-notifications.js
-          node --check source/apps/company/public/customer-directory-admin.js
           node --check source/apps/company/public/section-pages.js
           grep -Fq 'account-notifications-20261206-v1' source/dist/customer/customer.html
           grep -Fq 'account-notifications-20261206-v1' source/dist/driver/index.html

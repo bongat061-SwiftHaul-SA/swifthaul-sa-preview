@@ -220,5 +220,6 @@ jobs:
 
 # Trigger isolated browser preview using staging/customer-dash-auto-credit-voucher-terms.
 # Rebuild staging preview with the Customer Dash Rewards daily rewarded-ad counter visible in browser and Android builds.
+# Rebuild isolated staging with the Customer counter-offer calculator, required pricing consent, saved payment preference and silver 3D vehicle cards (source branch staging/customer-quote-vehicle-visual-refresh-20261206).
 
 # Rebuild staging preview after moving alerts into Account and refreshing Company Admin customer/legal assets.

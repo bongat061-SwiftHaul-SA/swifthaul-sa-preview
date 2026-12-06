@@ -19,6 +19,7 @@ name: Publish isolated SwiftHaul staging preview
 # Driver pickup visibility: show a disabled confirmation action while payment is pending.
 # Rebuild isolated preview with account-page notifications, Customer Directory loading recovery, and Legal & Consent register navigation (source staging branch staging/restore-customer-driver-google-passkey-20261206).
 # Recovery build: restore Customer AI support, updated booking/payment workflow, and Company Admin directory/legal modules while retaining Driver Dash rewards.
+# Asset-integrity gate: validate every local HTML asset reference in all three bundles.
 
 on:
   push:

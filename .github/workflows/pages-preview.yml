@@ -1,5 +1,6 @@
 name: Publish isolated SwiftHaul staging preview
 # Rebuild staging after Customer session-recovery hardening; source ref remains the isolated staging branch.
+# Include Company Admin web-push enablement and the updated Maps referrer guidance.
 # Staging retest build: Driver header logo returns to Driver Home; Google/passkey sign-in paused; email/password retained; isolated GitHub Pages only.
 # Wallet diagnostics: expose the server's specific summary failure code in the customer preview.
 # Driver proof-of-delivery supports rear-camera capture as well as existing photo selection (source commits 7bb1468 and 347ba5f).

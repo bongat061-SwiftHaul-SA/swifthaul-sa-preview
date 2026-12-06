@@ -18,6 +18,7 @@ name: Publish isolated SwiftHaul staging preview
 # Admin payout recovery: verify stuck Paystack transfers by reference without resubmitting.
 # Driver pickup visibility: show a disabled confirmation action while payment is pending.
 # Rebuild isolated preview with account-page notifications, Customer Directory loading recovery, and Legal & Consent register navigation (source staging branch staging/restore-customer-driver-google-passkey-20261206).
+# Rebuild staging with quote-step Dash Rewards/referral popups, visible calculator feedback and in-app Terms & Conditions modal across Customer, Driver and Admin.
 
 on:
   push:

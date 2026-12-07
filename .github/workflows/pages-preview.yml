@@ -121,6 +121,9 @@ jobs:
           # Basic syntax checks for the customer, driver and admin entry scripts.
           node --check source/public/customer.js
           grep -Fq 'AI Chat Support' source/public/customer-pages.js
+          grep -Fq 'Help &amp; support' source/public/customer-pages.js
+          grep -Fq 'data-page="account"' source/dist/customer/customer.html
+          grep -Fq 'workspace-navigation{display:block!important}' source/dist/customer/customer-dashboard.css
           grep -Fq 'swift-haul-ai-support-popup' source/public/customer.html
           grep -Fq 'Paystack' source/public/customer.js
           grep -Fq 'customer-directory-admin.js' source/apps/company/public/index.html

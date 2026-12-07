@@ -29,6 +29,7 @@ name: Publish isolated SwiftHaul staging preview
 # Rebuild preview after updating the AdMob counter to show the separate Game Boost balance.
 # Rebuild after aligning preview assertions with non-cash Game Boost crediting.
 # Rebuild after adding the verified-ad-only Game Boost shop reveal state (source commit 199c170c).
+# Rebuild after removing obsolete no-Game-Boost assertion from preview workflow.
 on:
   push:
     branches: [main]
@@ -101,7 +102,11 @@ jobs:
           grep -Fq 'localStorage.setItem' source/public/driver-dash.js
           grep -Fq 'customer-dash-rewards' source/public/driver-dash.js
           grep -Fq 'Game Boost Points earned from ads today' source/public/driver-dash.js
-          ! grep -Eq 'Game Boost|score_100|continue_20|skip_stage|data-dash-boost' source/public/driver-dash.js
+          grep -Fq 'data-game-boost-shop' source/public/driver-dash.js
+          grep -Fq 'data-game-boost-balance' source/public/driver-dash.js
+          grep -Fq 'gameBoostShop.hidden=boostPoints<=0' source/public/driver-dash.js
+          grep -Fq 'Skip a difficult practice stage' source/public/driver-dash.js
+          ! grep -Eq '8038482432|AdMob.prepareInterstitial' source/public/admob-native-entry.js
           grep -Fq '300 Game Boost Points have been added' source/public/admob-native-entry.js
           grep -Fq 'game_boost_points = game_boost_points + 300' source/supabase/migrations/20261207000432_allow_rewarded_interstitial_ad_units.sql
           grep -Fq '.driver-dash-overlay' source/public/driver-dash.css

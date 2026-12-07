@@ -23,6 +23,7 @@ name: Publish isolated SwiftHaul staging preview
 # Shared silver theme is supplied to Customer, Driver and Company Admin by prepare-sites.
 # Root 404 is published once at the site root, not duplicated in shared assets.
 
+# Rebuild isolated preview after AdMob signed dashboard verification and Driver Dash regression guards (source commit bb88c320).
 on:
   push:
     branches: [main]

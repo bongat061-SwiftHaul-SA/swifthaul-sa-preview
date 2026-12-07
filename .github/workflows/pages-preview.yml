@@ -24,6 +24,7 @@ name: Publish isolated SwiftHaul staging preview
 # Root 404 is published once at the site root, not duplicated in shared assets.
 
 # Rebuild isolated preview after AdMob signed dashboard verification and Driver Dash regression guards (source commit bb88c320).
+# Rebuild after correcting the AdMob signed-probe regression assertion (source commit 0e67a8e).
 on:
   push:
     branches: [main]

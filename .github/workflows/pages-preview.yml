@@ -28,6 +28,7 @@ name: Publish isolated SwiftHaul staging preview
 # Rebuild preview with visible separate non-cash Game Boost balance and regression guards (source commit bc8401ff).
 # Rebuild preview after updating the AdMob counter to show the separate Game Boost balance.
 # Rebuild after aligning preview assertions with non-cash Game Boost crediting.
+# Rebuild after adding the verified-ad-only Game Boost shop reveal state (source commit 199c170c).
 on:
   push:
     branches: [main]

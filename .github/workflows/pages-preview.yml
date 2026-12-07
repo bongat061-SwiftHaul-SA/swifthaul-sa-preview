@@ -267,3 +267,5 @@ jobs:
 # Restore the approved graphite-silver Driver and Company Admin layouts, mobile courier navigation and branded loading screen from the active source branch.
 
 # Rebuild after restoring approved Customer, Driver and Company Admin design layers (2026-12-07).
+
+# Rebuild isolated preview after Customer entry synchronization, booking crash fix, cargo vehicle recommendation, collapsed-option visibility and CI regression repairs (canonical source staging/driver-dash-stages-boosts).

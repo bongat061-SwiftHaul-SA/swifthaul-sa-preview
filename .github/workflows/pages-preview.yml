@@ -149,7 +149,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://bongat061-swifthaul-sa.github.io/swifthaul-sa-preview/
     runs-on: ubuntu-latest
     needs: build
     steps:

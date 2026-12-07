@@ -31,6 +31,7 @@ name: Publish isolated SwiftHaul staging preview
 # Rebuild after adding the verified-ad-only Game Boost shop reveal state (source commit 199c170c).
 # Rebuild after removing obsolete no-Game-Boost assertion from preview workflow.
 # Rebuild after refreshing offline service-worker cache and full-screen fallback (source commit c44a1daa).
+# Rebuild after setting the Pages environment link to the isolated preview URL only.
 on:
   push:
     branches: [main]

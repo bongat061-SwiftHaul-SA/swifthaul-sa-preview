@@ -27,6 +27,7 @@ name: Publish isolated SwiftHaul staging preview
 # Rebuild after correcting the AdMob signed-probe regression assertion (source commit 0e67a8e).
 # Rebuild preview with visible separate non-cash Game Boost balance and regression guards (source commit bc8401ff).
 # Rebuild preview after updating the AdMob counter to show the separate Game Boost balance.
+# Rebuild after aligning preview assertions with non-cash Game Boost crediting.
 on:
   push:
     branches: [main]
@@ -100,8 +101,8 @@ jobs:
           grep -Fq 'customer-dash-rewards' source/public/driver-dash.js
           grep -Fq 'Game Boost Points earned from ads today' source/public/driver-dash.js
           ! grep -Eq 'Game Boost|score_100|continue_20|skip_stage|data-dash-boost' source/public/driver-dash.js
-          grep -Fq '300 Dash Rewards points have been added' source/public/admob-native-entry.js
-          grep -Fq 'lifetime_points = lifetime_points + 300' source/supabase/migrations/20261206190000_customer_dash_admob_game_boost_wallet.sql
+          grep -Fq '300 Game Boost Points have been added' source/public/admob-native-entry.js
+          grep -Fq 'game_boost_points = game_boost_points + 300' source/supabase/migrations/20261207000432_allow_rewarded_interstitial_ad_units.sql
           grep -Fq '.driver-dash-overlay' source/public/driver-dash.css
           node --check source/public/driver-dash.js
           echo "CHECKPOINT: current Driver Dash assets, saved best score and account rewards"

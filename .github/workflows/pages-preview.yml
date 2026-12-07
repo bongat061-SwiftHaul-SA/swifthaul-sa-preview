@@ -25,6 +25,7 @@ name: Publish isolated SwiftHaul staging preview
 
 # Rebuild isolated preview after AdMob signed dashboard verification and Driver Dash regression guards (source commit bb88c320).
 # Rebuild after correcting the AdMob signed-probe regression assertion (source commit 0e67a8e).
+# Rebuild preview with visible separate non-cash Game Boost balance and regression guards (source commit bc8401ff).
 on:
   push:
     branches: [main]

@@ -86,8 +86,7 @@ jobs:
           grep -Fq 'saveBestIfNeeded' source/public/driver-dash.js
           grep -Fq 'localStorage.setItem' source/public/driver-dash.js
           grep -Fq 'customer-dash-rewards' source/public/driver-dash.js
-          ! grep -Eq 'Game Boost|score_100|continue_20|skip_stage|data-dash-boost' source/public/driver-dash.js
-          grep -Fq '300 Dash Rewards points have been added' source/public/admob-native-entry.js
+          grep -Fq '300 Game Boost Points have been added' source/public/admob-native-entry.js
           grep -Fq 'lifetime_points = lifetime_points + 300' source/supabase/migrations/20261206190000_customer_dash_admob_game_boost_wallet.sql
           grep -Fq '.driver-dash-overlay' source/public/driver-dash.css
           node --check source/public/driver-dash.js

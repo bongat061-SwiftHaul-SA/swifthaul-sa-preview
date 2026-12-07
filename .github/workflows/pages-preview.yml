@@ -23,6 +23,7 @@ name: Publish isolated SwiftHaul staging preview
 # Shared silver theme is supplied to Customer, Driver and Company Admin by prepare-sites.
 # Root 404 is published once at the site root, not duplicated in shared assets.
 
+# Cache-bust all local CSS/JS per source commit so mobile browsers receive the deployed UI.
 # Rebuild isolated preview after AdMob signed dashboard verification and Driver Dash regression guards (source commit bb88c320).
 # Rebuild after correcting the AdMob signed-probe regression assertion (source commit 0e67a8e).
 # Rebuild preview with visible separate non-cash Game Boost balance and regression guards (source commit bc8401ff).
@@ -92,6 +93,8 @@ jobs:
           test -f source/dist/driver/index.html
           test -f source/dist/company/index.html
           test -f source/dist/index.html
+          grep -Fq '&build=' source/dist/customer/customer.html
+          grep -Fq 'swifthaul-shell-' source/dist/customer/sw.js
           test -f source/dist/.nojekyll
 
           # Verify the current Customer Driver Dash assets and core behaviour.

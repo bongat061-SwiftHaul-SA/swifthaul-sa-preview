@@ -126,6 +126,7 @@ jobs:
           grep -Fq 'customer-workspace-ai-support' source/public/customer-pages.js
           grep -Fq 'customer-help-page' source/public/customer-pages.js
           grep -Fq "help: { title: 'Help & support.'" source/public/customer-pages.js
+          grep -Fq "grid.hidden = !['book','activity','tracking','wallet','account'].includes(selected)" source/public/customer-pages.js
           grep -Fq 'data-page="account"' source/dist/customer/customer.html
           grep -Fq 'workspace-navigation{display:block!important}' source/dist/customer/customer-dashboard.css
           grep -Fq 'swift-haul-ai-support-popup' source/public/customer.html
@@ -278,4 +279,4 @@ jobs:
 
 # Rebuild after restoring approved Customer, Driver and Company Admin design layers (2026-12-07).
 
-# Rebuild Customer navigation with six direct bottom tabs, a dedicated Help page and AI Support (source commit b6c7c85919b5).
+# Fix Customer Wallet and Account parent visibility while retaining restored six-tab navigation and Help page (source commit 1ec3d1e1a66a).

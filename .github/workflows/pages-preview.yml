@@ -121,7 +121,9 @@ jobs:
           # Basic syntax checks for the customer, driver and admin entry scripts.
           node --check source/public/customer.js
           grep -Fq 'AI Chat Support' source/public/customer-pages.js
-          grep -Fq 'Help &amp; support' source/public/customer-pages.js
+          grep -Fq 'Help & support' source/public/customer-pages.js
+          grep -Fq "['wallet','Wallet','R'],['account','Account','◎']" source/public/customer-pages.js
+          grep -Fq 'customer-workspace-ai-support' source/public/customer-pages.js
           grep -Fq 'data-page="account"' source/dist/customer/customer.html
           grep -Fq 'workspace-navigation{display:block!important}' source/dist/customer/customer-dashboard.css
           grep -Fq 'swift-haul-ai-support-popup' source/public/customer.html
@@ -140,7 +142,7 @@ jobs:
       - name: Verify mobile full-screen layout and navigation
         run: |
           node --check source/public/customer-pages.js
-          echo "CHECKPOINT: mobile viewport fit, contained More menus and Customer bottom navigation"
+          echo "CHECKPOINT: mobile viewport fit, six Customer bottom tabs, Account, Wallet, Help and AI Support"
           node --check source/apps/driver/public/operations.js
 
       - name: Configure GitHub Pages
@@ -274,4 +276,4 @@ jobs:
 
 # Rebuild after restoring approved Customer, Driver and Company Admin design layers (2026-12-07).
 
-# Rebuild isolated preview after Customer entry synchronization, booking crash fix, cargo vehicle recommendation, collapsed-option visibility and CI regression repairs (canonical source staging/driver-dash-stages-boosts).
+# Rebuild Customer navigation with six direct bottom tabs and restored Help / AI Support workspace links (source commit 8e30ecd7911c).

@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Rebuild Customer with the always-visible Workspaces tab row at the top of the page.
 # Rebuild staging after Customer session-recovery hardening; source ref remains the isolated staging branch.
 # Include Company Admin web-push enablement and the updated Maps referrer guidance.
 # Staging retest build: Driver header logo returns to Driver Home; Google/passkey sign-in paused; email/password retained; isolated GitHub Pages only.

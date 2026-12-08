@@ -1,5 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
-# Landing refresh: stable repeated vehicle selector interactions, 2026-12-08.
+# Landing refresh: relative app links support both GitHub Pages preview and production root, 2026-12-08.
 # Rebuild Customer with the always-visible Workspaces tab row at the top of the page.
 # Customer workspace tabs now match Driver's horizontal navigation pattern with silver styling.
 # Rebuild staging after Customer session-recovery hardening; source ref remains the isolated staging branch.

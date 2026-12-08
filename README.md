@@ -120,3 +120,5 @@ Preview refresh: Customer Driver Dash mini-game integration, 2026-11-27.
 
 
 Standalone SwiftHaul//SA public landing page preview rebuild: silver interactive experience with Driver Dash showcase (2026-12-08).
+
+Landing preview refresh: stabilize repeated vehicle-selector changes (2026-12-08).

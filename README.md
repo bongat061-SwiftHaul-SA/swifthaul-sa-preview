@@ -117,3 +117,6 @@ Connection-state refresh: branded moving-box restore and offline/reconnect messa
 
 
 Preview refresh: Customer Driver Dash mini-game integration, 2026-11-27.
+
+
+Standalone SwiftHaul//SA public landing page preview rebuild: silver interactive experience with Driver Dash showcase (2026-12-08).

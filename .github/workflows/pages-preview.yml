@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Cookie Preferences removed; Privacy Policy includes the cookie notice, 2026-12-11.
 # Landing refresh: relative app links support both GitHub Pages preview and production root, 2026-12-08.
 # Rebuild Customer with the always-visible Workspaces tab row at the top of the page.
 # Customer workspace tabs now match Driver's horizontal navigation pattern with silver styling.

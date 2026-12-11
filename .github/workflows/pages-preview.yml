@@ -111,8 +111,11 @@ jobs:
           node --check source/apps/company/public/operations.js
           test -f source/dist/customer/cookie-preferences.js
           test -f source/dist/customer/cookie-preferences.css
-          test -f source/dist/driver/cookie-preferences.js
-          test -f source/dist/company/cookie-preferences.js
+          test -f source/dist/public/cookie-preferences.js
+          test -f source/dist/public/cookie-preferences.css
+          grep -Fq 'cookie-preferences.js?v=footer-link-20261211' source/dist/driver/index.html
+          grep -Fq 'cookie-preferences.js?v=footer-link-20261211' source/dist/company/index.html
+          grep -Fq 'cookie-preferences.js?v=footer-link-20261211' source/dist/index.html
           node --check source/public/cookie-preferences.js
           echo "CHECKPOINT: cookie preferences assets included in Customer, Driver, Company and landing bundles"
           node --check source/public/push-notifications.js

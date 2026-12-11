@@ -33,7 +33,7 @@ on:
       source_ref:
         description: "SwiftHaul source branch to publish to this isolated preview"
         required: true
-        default: fix/legal-register-selected-pdf-20261210
+        default: fix/cookie-preferences-footer-staging-20261211
         type: string
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: bongat061-SwiftHaul-SA/swifthaul-sa
-          ref: ${{ github.event.inputs.source_ref || 'fix/legal-register-selected-pdf-20261210' }}
+          ref: ${{ github.event.inputs.source_ref || 'fix/cookie-preferences-footer-staging-20261211' }}
           path: source
 
       - name: Build the three independent platform bundles

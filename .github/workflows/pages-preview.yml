@@ -78,12 +78,13 @@ jobs:
           test -f source/dist/driver/index.html
           test -f source/dist/company/index.html
           test -f source/dist/index.html
-          grep -Fq 'Every delivery.' source/dist/index.html
-          ! grep -qi 'Company Admin' source/dist/index.html
-          test -f source/dist/landing/landing.css
-          test -f source/dist/landing/landing.js
-          test -f source/dist/landing/assets/logo-horizontal.svg
-          echo "CHECKPOINT: standalone public landing page, silver brand assets and separate app entry points"
+          grep -Fq 'Three platforms.' source/dist/index.html
+          grep -Fq 'href="./customer/"' source/dist/index.html
+          grep -Fq 'href="./driver/"' source/dist/index.html
+          grep -Fq 'href="./company/"' source/dist/index.html
+          grep -Fq 'Company Admin' source/dist/index.html
+          test -f source/dist/public/logo-horizontal.svg
+          echo "CHECKPOINT: generated preview landing page, brand assets and separate app entry points"
           test -f source/dist/.nojekyll
           grep -Fq 'content:"WORKSPACES"' source/dist/customer/customer-graphite-silver.css
           grep -Fq 'customer-top-workspaces-20261207-v3' source/dist/customer/customer.html

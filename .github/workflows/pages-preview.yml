@@ -1,4 +1,5 @@
 name: Publish isolated SwiftHaul staging preview
+# Rebuild staging with Privacy Policy links in all three footers and publish /privacy/.
 # Rebuild after fixing Customer Cookie Settings shared asset paths.
 # Keep Customer and Driver Cookie Settings footers visible before sign-in.
 # Cookie Preferences removed; Privacy Policy includes the cookie notice, 2026-12-11.

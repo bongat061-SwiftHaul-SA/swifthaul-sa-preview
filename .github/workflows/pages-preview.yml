@@ -87,10 +87,12 @@ jobs:
           test -f source/dist/public/cookie-preferences.js
           test -f source/dist/public/cookie-preferences.css
           grep -Fq 'data-cookie-settings' source/dist/index.html
-          grep -Fq 'data-cookie-settings' source/dist/customer/customer.html
-          grep -Fq 'data-cookie-settings' source/dist/driver/index.html
+          ! grep -Fq 'data-cookie-settings' source/dist/customer/customer.html
+          ! grep -Fq 'data-cookie-settings' source/dist/driver/index.html
+          ! grep -Fq 'cookie-preferences.js' source/dist/customer/customer.html
+          ! grep -Fq 'cookie-preferences.js' source/dist/driver/index.html
           grep -Fq 'dialog.showModal' source/dist/public/cookie-preferences.js
-          echo "CHECKPOINT: footer-only Cookie Preferences links on Landing, Customer and Driver"
+          echo "CHECKPOINT: Cookie Preferences available on landing page only; removed from Customer and Driver apps"
           grep -Fq 'Every delivery.' source/dist/index.html
           grep -Fq 'href="./customer/customer.html"' source/dist/index.html
           grep -Fq 'href="./driver/"' source/dist/index.html

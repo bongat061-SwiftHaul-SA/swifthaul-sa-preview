@@ -89,6 +89,8 @@ jobs:
           grep -Fq 'data-cookie-settings' source/dist/index.html
           ! grep -Fq 'data-cookie-settings' source/dist/customer/customer.html
           ! grep -Fq 'data-cookie-settings' source/dist/driver/index.html
+          ! grep -Fq 'Privacy Policy' source/dist/customer/customer.html
+          ! grep -Fq 'Privacy Policy' source/dist/driver/index.html
           ! grep -Fq 'cookie-preferences.js' source/dist/customer/customer.html
           ! grep -Fq 'cookie-preferences.js' source/dist/driver/index.html
           grep -Fq 'dialog.showModal' source/dist/public/cookie-preferences.js

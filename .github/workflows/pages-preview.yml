@@ -1,3 +1,4 @@
+# Rebuild Customer preview: force Zendesk reset when Guest Mode is already active at page load.
 # Rebuild isolated preview after Customer Zendesk guest/account session isolation update.
 # Rebuild after making Zendesk logout/reset completion a prerequisite for Customer chat display.
 name: Publish isolated SwiftHaul staging preview

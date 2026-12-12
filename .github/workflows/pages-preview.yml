@@ -1,3 +1,4 @@
+# Rebuild isolated preview after Customer Zendesk guest/account session isolation update.
 name: Publish isolated SwiftHaul staging preview
 # Retry after correcting the Privacy Policy asset copy step.
 # Rebuild staging with Privacy Policy links in all three footers and publish /privacy/.

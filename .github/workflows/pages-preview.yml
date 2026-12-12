@@ -1,4 +1,5 @@
 # Rebuild isolated preview after Customer Zendesk guest/account session isolation update.
+# Rebuild after making Zendesk logout/reset completion a prerequisite for Customer chat display.
 name: Publish isolated SwiftHaul staging preview
 # Retry after correcting the Privacy Policy asset copy step.
 # Rebuild staging with Privacy Policy links in all three footers and publish /privacy/.
